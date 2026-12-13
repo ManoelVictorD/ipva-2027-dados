@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>IPVA 2027 em dados — relatório</title>
+<style>
+body{font-family:Georgia,serif;background:#fff;color:#111;margin:0}
+header{background:#111;color:#fff;padding:2.5rem 1.25rem}
+header h1{margin:0;font-size:2.2rem} header h1 span{color:#e3b505}
+main{max-width:62rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th{background:#111;color:#e3b505;text-align:left;padding:.5rem}
+td{border-bottom:1px solid #ddd;padding:.45rem .5rem}
+.kpis{display:flex;gap:1rem;flex-wrap:wrap}
+.kpi{border:2px solid #111;padding:1rem;min-width:10rem}
+.kpi b{font-size:1.8rem;display:block}
+.aviso{border-left:6px solid #e3b505;background:#fffbe8;padding:1rem}
+</style>
+</head>
+<body>
+<header><h1>IPVA <span>2027</span> em dados</h1>
+<p>Calendários confirmados em fonte oficial até 2026-12-13 —
+9 UFs na vitrine, 18 aguardando
+publicação oficial (fora da análise, sem estimativa).</p></header>
+<main>
+<section class="kpis">
+<div class="kpi"><b>9</b>UFs confirmadas</div>
+<div class="kpi"><b>15,00%</b>maior desconto à vista</div>
+<div class="kpi"><b>10x</b>maior parcelamento</div>
+<div class="kpi"><b>260,66% a.a.</b>
+custo efetivo de parcelar (SE)</div>
+</section>
+<h2>À vista vs parcelado: o custo de abrir mão do desconto</h2>
+<p>Simulação por R$ 1.000 de imposto. A TIR mensal iguala o valor presente
+das parcelas à cota única com desconto; anualizada, é o custo efetivo de
+parcelar. A última coluna traduz o desconto para um veículo de
+R$ 80.000 (onde a alíquota de passeio é um valor único confirmado).</p>
+<table><thead><tr><th>UF</th><th>Cenário</th><th>Desconto</th><th>Parcelas</th>
+<th>Cota única (R$ 1.000)</th><th>TIR</th><th>Custo efetivo</th>
+<th>Economia em veículo de R$ 80 mil</th></tr></thead>
+<tbody><tr><td>SE</td><td>cota_unica_10_vs_sem_desconto</td><td>10,00%</td><td>1</td><td>R$ 900,00</td><td>11,28% a.m.</td><td><strong>260,66% a.a.</strong></td><td>R$ 200,00</td></tr><tr><td>ES</td><td>cota_unica_vs_6x</td><td>15,00%</td><td>6</td><td>R$ 850,00</td><td>6,73% a.m.</td><td><strong>118,61% a.a.</strong></td><td>R$ 240,00</td></tr><tr><td>BA</td><td>cota_unica_15_vs_5x</td><td>15,00%</td><td>5</td><td>R$ 850,00</td><td>6,14% a.m.</td><td><strong>104,49% a.a.</strong></td><td>R$ 300,00</td></tr><tr><td>MS</td><td>cota_unica_vs_5x</td><td>15,00%</td><td>5</td><td>R$ 850,00</td><td>5,60% a.m.</td><td><strong>92,39% a.a.</strong></td><td>R$ 360,00</td></tr><tr><td>DF</td><td>cota_unica_vs_6x</td><td>10,00%</td><td>6</td><td>R$ 900,00</td><td>4,48% a.m.</td><td><strong>69,15% a.a.</strong></td><td>R$ 240,00</td></tr><tr><td>BA</td><td>cota_unica_8_vs_5x</td><td>8,00%</td><td>5</td><td>R$ 920,00</td><td>4,36% a.m.</td><td><strong>66,84% a.a.</strong></td><td>R$ 160,00</td></tr><tr><td>PR</td><td>cota_unica_vs_5x</td><td>6,00%</td><td>5</td><td>R$ 940,00</td><td>3,24% a.m.</td><td><strong>46,61% a.a.</strong></td><td>R$ 91,20</td></tr><tr><td>GO</td><td>cota_unica_vs_10x</td><td>8,00%</td><td>10</td><td>R$ 920,00</td><td>1,91% a.m.</td><td><strong>25,53% a.a.</strong></td><td>—</td></tr><tr><td>SP</td><td>cota_unica_vs_5x</td><td>3,00%</td><td>5</td><td>R$ 970,00</td><td>1,56% a.m.</td><td><strong>20,47% a.a.</strong></td><td>R$ 96,00</td></tr><tr><td>RS</td><td>cota_unica_vs_6x</td><td>3,00%</td><td>6</td><td>R$ 970,00</td><td>0,82% a.m.</td><td><strong>10,32% a.a.</strong></td><td>R$ 72,00</td></tr></tbody></table>
+<h2>Estados confirmados</h2>
+<table><thead><tr><th>UF</th><th>Estado</th><th>Alíquota passeio (%)</th>
+<th>Desconto à vista</th><th>Parcelas máx.</th><th>1º vencimento</th>
+<th>Ato oficial</th></tr></thead><tbody><tr><td>SP</td><td>São Paulo</td><td>4.0</td><td>3.0%</td><td>5</td><td>2027-01-11</td><td>Decreto nº 70.960/2026 (DOE 09/11/2026)</td></tr><tr><td>PR</td><td>Paraná</td><td>1.9</td><td>6.0%</td><td>5</td><td>2027-01-12</td><td>Resolução SEFA nº 1.237/2026 (DOE-PR 02/12/2026)</td></tr><tr><td>GO</td><td>Goiás</td><td>faixa (ver obs)</td><td>8.0%</td><td>10</td><td>2027-01-15</td><td>Instrução Normativa nº 1.652/2026 (DOE-GO 01/12/2026)</td></tr><tr><td>DF</td><td>Distrito Federal</td><td>3.0</td><td>10.0%</td><td>6</td><td>2027-02-22</td><td>Portaria SEEC nº 832/2026 (DODF 25/11/2026)</td></tr><tr><td>RS</td><td>Rio Grande do Sul</td><td>3.0</td><td>3.0%</td><td>6</td><td>2027-01-29</td><td>Calendário da Receita Estadual RS (consulta e arrecadação desde 14–16/12/2026)</td></tr><tr><td>BA</td><td>Bahia</td><td>2.5</td><td>15.0%</td><td>5</td><td>2027-02-12</td><td>Portaria Sefaz-BA nº 150/2026 (DOE-BA 10/12/2026)</td></tr><tr><td>ES</td><td>Espírito Santo</td><td>2.0</td><td>15.0%</td><td>6</td><td>2027-04-01</td><td>Decreto nº 6530-R/2026 (DOE-ES 18/11/2026)</td></tr><tr><td>MS</td><td>Mato Grosso do Sul</td><td>3.0</td><td>15.0%</td><td>5</td><td>2026-12-28</td><td>Decreto nº 16.815/2026 e Lei nº 6.654/2026</td></tr><tr><td>SE</td><td>Sergipe</td><td>2.5</td><td>10.0%</td><td>0</td><td>2027-03-31</td><td>Portaria Sefaz-SE nº 386/2026 (DOE-SE 24/11/2026)</td></tr></tbody></table>
+<div class="aviso"><h3>Leitura honesta</h3>
+<p>Desconto grande com parcelamento curto (ES, MS, BA) torna parcelar
+caríssimo em taxa anualizada — mas a decisão real compara esse custo com
+o custo do seu dinheiro: quem pagaria no rotativo do cartão deve
+parcelar com o estado mesmo assim. Programas por comportamento
+(Bom Motorista/Cidadão no RS, Nota Fiscal Goiana em GO) ficam fora da
+simulação-base e só aumentam a vantagem da cota única onde se somam.</p></div>
+<h2>Fontes</h2><ul><li><a href="https://legislacao.fazenda.sp.gov.br/Paginas/Decreto-70960-de-2026.aspx">Decreto nº 70.960 de 6 de novembro de 2026 — calendário IPVA 2027 SP</a> — Secretaria da Fazenda e Planejamento de SP (legislação oficial), publicado em 2026-11-09, acessado em 2026-12-13</li><li><a href="https://legislacao.fazenda.sp.gov.br/Paginas/Lei-17473-de-2021.aspx">Lei nº 17.473 de 16 de dezembro de 2021 — alíquota de 4% (art. 9º da Lei 13.296/2008)</a> — Secretaria da Fazenda e Planejamento de SP (legislação oficial), publicado em 2021-12-16, acessado em 2026-12-13</li><li><a href="https://www.fazenda.pr.gov.br/Noticia/Estado-divulga-calendario-de-vencimentos-do-IPVA-2027-confira-datas">Estado divulga calendário de vencimentos do IPVA 2027; confira as datas</a> — Secretaria de Estado da Fazenda do Paraná, publicado em 2026-12-07, acessado em 2026-12-13</li><li><a href="https://agencia.go.gov.br/goias-concede-desconto-de-8-no-ipva-2027-a-vista/">Desconto no IPVA 2027 em Goiás: saiba como aproveitar (Instrução Normativa nº 1.652/2026)</a> — Agência Goiás (Governo de Goiás), publicado em 2026-12-01, acessado em 2026-12-13</li><li><a href="https://www.contabeis.com.br/noticias/81185/df-libera-calendario-e-parcelamentos-do-ipva-2027/">DF libera calendário e parcelamentos do IPVA 2027 (Portaria SEEC nº 832/2026)</a> — Contábeis (reproduz portaria da Secretaria de Economia do DF), publicado em 2026-11-25, acessado em 2026-12-13</li><li><a href="https://atendimento.receita.rs.gov.br/ipva-seu-calendario">Pague o IPVA 2027 e garanta bons descontos — calendário</a> — Receita Estadual do Rio Grande do Sul, publicado em 2026-12-11, acessado em 2026-12-13</li><li><a href="https://atendimento.receita.rs.gov.br/ipva-economize-no-ipva">Economize no IPVA — Bom Motorista e Bom Cidadão 2027</a> — Receita Estadual do Rio Grande do Sul, publicado em 2026-12-11, acessado em 2026-12-13</li><li><a href="https://coad.com.br/home/noticias-detalhe/141027/bahia-divulga-calendario-do-ipva-2027-com-desconto-de-15-para-quem-pagar-ate-12-de-fevereiro">Bahia divulga calendário do IPVA 2027 com desconto de 15% até 12 de fevereiro (Portaria nº 150/2026)</a> — COAD (reproduz portaria da Sefaz-BA publicada no DOE de 10/12/2026), publicado em 2026-12-10, acessado em 2026-12-13</li><li><a href="https://seg.es.gov.br/ipva-2027-pagamento-comeca-em-abril-com-desconto-de-15-a-vista-e-parcelamento-em-ate-seis-vezes">IPVA 2027: pagamento começa em abril com desconto de 15% à vista e parcelamento em até seis vezes (Decreto nº 6530-R)</a> — Secretaria de Estado do Governo do Espírito Santo, publicado em 2026-11-18, acessado em 2026-12-13</li><li><a href="https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/fd8600de8a55c7fc04256b210079ce25/a2ae66253cfb3ec304258ec1004331d9?OpenDocument">Decreto nº 16.815 de 1º de dezembro de 2026 — Tabela IPVA MS 2027 e prazos</a> — Governo de Mato Grosso do Sul (legislação oficial), publicado em 2026-12-01, acessado em 2026-12-13</li><li><a href="https://sergipe.se.gov.br/noticias/desenvolvimento/sefaz_divulga_calendario_do_ipva_para_2027">Sefaz divulga calendário do IPVA para 2027 (Portaria Sefaz nº 386/2026)</a> — Governo de Sergipe, publicado em 2026-11-24, acessado em 2026-12-13</li></ul>
+<p>Dataset v1.0.0 · gerado em
+2026-12-13 · reproduzível com
+<code>python scripts/build_dataset.py</code>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Metodologia — IPVA 2027 em dados</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+<p class="kicker">IPVA 2027 em dados</p>
+<h1>Metodologia</h1>
+<p class="meta"><a href="index.html">voltar ao painel</a></p>
+</div></header>
+<main class="wrap">
+
+<h2>Coleta</h2>
+<p>Pesquisa web em 13/12/2026 por ato oficial de cada UF (decreto, portaria,
+instrução normativa ou comunicado da Secretaria da Fazenda). Só entra na
+vitrine a UF com calendário 2027 confirmado em fonte primária ou em
+imprensa que reproduz o ato com número e data de publicação no Diário
+Oficial. As demais 18 UFs ficam em <code>data/raw/a_verificar.csv</code>,
+com o motivo — nenhuma data, desconto ou alíquota é estimado.</p>
+<h2>Simulação</h2>
+<p>Para cada cenário (grupo de placa representativo), comparamos a cota
+única com desconto contra o parcelamento sem desconto (exceção: RS, onde
+as três primeiras parcelas também têm desconto de antecipação). O custo
+efetivo é a TIR mensal que iguala o valor presente das parcelas à cota
+única, usando os dias reais entre vencimentos, anualizada por
+(1+i)<sup>12</sup>−1. Base: R$ 1.000 de imposto; o exemplo de veículo de
+R$ 80.000 usa a alíquota de passeio confirmada (GO fica de fora por ter
+alíquota em faixa por potência).</p>
+<h2>Reprodução</h2>
+<p><code>python scripts/build_dataset.py</code> valida os CSVs, refaz as
+agregações em DuckDB e Polars (divergência quebra o build), gera
+<code>data/processed/metricas.json</code>, <code>simulacao.csv</code> e o
+banco DuckDB explorável. O CI reconstrói do zero e compara com o
+<code>metricas.json</code> commitado.</p>
+<h2>Limites</h2>
+<ul>
+<li>Foto de 13/12/2026: estados publicam calendários ao longo de dezembro.</li>
+<li>Programas por comportamento (Bom Motorista/Cidadão, Nota Fiscal
+Goiana/Potiguar, Sua Nota Tem Valor) fora da simulação-base.</li>
+<li>Valores venais (base de cálculo) não coletados: a simulação é sobre o
+imposto devido, não sobre o valor do veículo.</li>
+<li>Divergências entre fontes secundárias registradas em
+<code>a_verificar.csv</code> (ex.: datas intermediárias do DF).</li>
+</ul>
+</main></body>
+</html>

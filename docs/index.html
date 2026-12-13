@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="IPVA 2027 em dados: calendários confirmados em fonte oficial, desconto à vista vs parcelamento com custo efetivo anualizado e comparação entre estados.">
+<title>IPVA 2027 em dados</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Análise de dados · IPVA 2027 · fontes oficiais</p>
+    <h1>IPVA <span>2027</span> em dados</h1>
+    <p class="sub">Quanto custa, de verdade, abrir mão do desconto da cota única?
+    Calendários confirmados em ato oficial até 13/12/2026, simulação à vista
+    vs parcelado com custo efetivo anualizado — e nenhuma data estimada:
+    estado sem calendário publicado fica fora da vitrine.</p>
+    <p class="meta"><span id="versao">dataset</span> · <span id="gerado"></span> ·
+    <a href="https://github.com/ManoelVictorD/ipva-2027-dados">código e dados no GitHub</a> ·
+    <a href="metodologia.html">metodologia</a> · <a href="fontes.html">fontes</a></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="kpis" aria-label="Indicadores principais">
+    <div class="kpi"><div class="n" id="kpi-confirmadas">—</div><div class="l">UFs com calendário confirmado</div></div>
+    <div class="kpi"><div class="n" id="kpi-averificar">—</div><div class="l">UFs aguardando publicação oficial</div></div>
+    <div class="kpi"><div class="n" id="kpi-desconto">—</div><div class="l">maior desconto à vista</div></div>
+    <div class="kpi"><div class="n" id="kpi-parcelas">—</div><div class="l">maior parcelamento sem juros</div></div>
+  </section>
+
+  <section>
+    <h2>O custo de parcelar, estado a estado</h2>
+    <p>Para cada cenário, a taxa que iguala o valor presente das parcelas à
+    cota única com desconto, anualizada. É o “juro implícito” de parcelar:
+    se o seu dinheiro rende menos que isso, a cota única vence.</p>
+    <div id="grafico-custo" class="grafico"></div>
+    <div class="controles">
+      <label for="filtro-uf">Filtrar por UF:</label>
+      <select id="filtro-uf"><option value="">todas</option></select>
+      <label for="valor-veiculo">Valor do veículo (R$):</label>
+      <input id="valor-veiculo" type="number" min="0" step="1000" value="80000">
+    </div>
+    <table id="tabela-simulacao">
+      <thead><tr><th>UF</th><th>Cenário</th><th>Desconto</th><th>Parcelas</th>
+      <th>Cota única*</th><th>Custo efetivo</th><th>Imposto no seu veículo</th>
+      <th>Economia à vista</th></tr></thead><tbody></tbody>
+    </table>
+    <p class="nota">* Por R$ 1.000 de imposto. Sergipe não tem parcelamento
+    estadual sem juros divulgado: o cenário compara a cota com 10% (até
+    31/03) com a cota sem desconto dos finais 1–2 (30/04) — por isso a taxa
+    anualizada é extrema e não é comparável a um parcelamento.
+    Programas por comportamento (Bom Motorista/Cidadão, Nota Fiscal) ficam
+    fora da simulação-base.</p>
+  </section>
+
+  <section>
+    <h2>Estados confirmados</h2>
+    <table id="tabela-estados">
+      <thead><tr><th>UF</th><th>Estado</th><th>Alíquota passeio</th>
+      <th>Desconto à vista</th><th>Parcelas máx.</th><th>1º vencimento</th>
+      <th>Ato oficial</th></tr></thead><tbody></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Calendário por final de placa</h2>
+    <div class="controles">
+      <label for="cal-uf">Estado:</label>
+      <select id="cal-uf"></select>
+    </div>
+    <table id="tabela-calendario">
+      <thead><tr><th>Final de placa</th><th>Modalidade</th><th>Parcela</th>
+      <th>Data</th></tr></thead><tbody></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Fora da vitrine (sem calendário confirmado)</h2>
+    <p>Estas UFs não tinham calendário oficial do IPVA 2027 localizado em
+    fonte primária até 13/12/2026. Não estimamos datas: elas entram quando
+    o ato oficial sair.</p>
+    <table id="tabela-averificar">
+      <thead><tr><th>UF</th><th>Estado</th><th>Status</th><th>Motivo</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <div class="aviso">
+    <h3>Leitura honesta</h3>
+    <p>Desconto de 15% com parcelamento curto (ES, BA, MS) faz parcelar
+    custar mais de 90% ao ano em taxa implícita. Mas a comparação certa é
+    com o custo do seu dinheiro: quem pagaria a cota única no rotativo do
+    cartão deve parcelar com o estado. E alíquota pesa tanto quanto
+    desconto: um carro de R$ 80 mil paga R$ 1.520 de imposto no PR
+    (1,9%) contra R$ 3.200 em SP (4%) — antes de qualquer desconto.</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Dados públicos de atos oficiais estaduais, com fonte e data por estado.
+  Não é orientação fiscal: confirme vencimentos e valores na Secretaria da
+  Fazenda do seu estado antes de pagar.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

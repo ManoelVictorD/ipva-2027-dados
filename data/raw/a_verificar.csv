@@ -1,0 +1,22 @@
+uf,estado,status,motivo,fonte_consultada,data_consulta
+AC,Acre,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-AC e imprensa),2026-12-13
+AL,Alagoas,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-AL e imprensa),2026-12-13
+AP,Amapá,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-AP e imprensa),2026-12-13
+AM,Amazonas,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-AM e imprensa),2026-12-13
+CE,Ceará,SEM_CALENDARIO_CONFIRMADO,Programa Sua Nota Tem Valor divulgado (até 5%) mas calendário de vencimentos 2027 não localizado em fonte oficial,Pesquisa web (SEFAZ-CE e imprensa),2026-12-13
+MA,Maranhão,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-MA e imprensa),2026-12-13
+MT,Mato Grosso,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-MT e imprensa),2026-12-13
+MG,Minas Gerais,SEM_CALENDARIO_CONFIRMADO,SEF-MG ainda não publicou a resolução do IPVA 2027 até 10/12/2026 segundo a imprensa consultada; datas de 2027 que circulam são projeção do padrão de 2026,Paranaíba Mais 08/12/2026; Sem Parar (conferido 29/10/2026),2026-12-13
+PA,Pará,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-PA e imprensa),2026-12-13
+PB,Paraíba,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-PB e imprensa),2026-12-13
+PE,Pernambuco,SEM_CALENDARIO_CONFIRMADO,Desconto de 7% previsto em lei mas calendário/decreto de valores 2027 não localizado em fonte oficial,Pesquisa web (SEFAZ-PE e imprensa),2026-12-13
+PI,Piauí,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-PI e imprensa),2026-12-13
+RJ,Rio de Janeiro,SEM_CALENDARIO_CONFIRMADO,Sefaz-RJ ainda não publicou a resolução do IPVA 2027 até 10/12/2026 segundo a imprensa consultada; tabelas de 2027 são projeção de 2026,Diário E-Leilões 10/12/2026; Sem Parar,2026-12-13
+RN,Rio Grande do Norte,PARCIAL_SEM_DATAS,Portaria SEI nº 136/2026 fixa valores e parcelamento em até 7x mas as datas por final de placa não foram confirmadas em fonte primária acessível,WebMotors 11/12/2026; Corecon-RN 03/12/2026,2026-12-13
+RO,Rondônia,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-RO e imprensa),2026-12-13
+RR,Roraima,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-RR e imprensa),2026-12-13
+SC,Santa Catarina,SEM_CALENDARIO_CONFIRMADO,SEF-SC ainda não publicou o calendário 2027 até 11/12/2026 segundo a imprensa consultada,WebMotors 11/12/2026; Sem Parar,2026-12-13
+TO,Tocantins,SEM_CALENDARIO_CONFIRMADO,Nenhum ato oficial de calendário IPVA 2027 localizado na pesquisa de 13/12/2026,Pesquisa web (SEFAZ-TO e imprensa),2026-12-13
+DF,Distrito Federal,DIVERGENCIA_DATAS_INTERMEDIARIAS,Fontes secundárias divergem em datas intermediárias (ex.: 4ª parcela dos finais 5-6 em 22/05 ou 24/05/2027); adotada a tabela do Diário E-Leilões/Sem Parar que cita o art. 2º da Portaria 832/2026 — conferir no DODF,Contábeis vs Diário E-Leilões,2026-12-13
+BA,Bahia,DIVERGENCIA_FINAL_8,Linha do final de placa 8 não apareceu completa na fonte consultada e foi omitida do calendário (não inferida),COAD 10/12/2026,2026-12-13
+GO,Goiás,ALIQUOTA_EM_FAIXA,Alíquota de passeio em faixa por potência (3.0% a 3.75%) sem confirmação de valor único na fonte oficial; simulação usa imposto de referência,Agência Goiás 01/12/2026; imprensa,2026-12-13

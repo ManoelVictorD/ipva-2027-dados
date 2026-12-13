@@ -1,0 +1,11 @@
+uf,cenario,grupo_representativo,data_cota_unica,desconto_pct,datas_parcelas,descontos_parcelas_pct,obs
+SP,cota_unica_vs_5x,final 1,2027-01-11,3.0,2027-01-11;2027-02-11;2027-03-11;2027-04-12;2027-05-11,,Parcelas do final 1 conforme tabela publicada do Decreto 70.960/2026
+PR,cota_unica_vs_5x,finais 1-2,2027-01-12,6.0,2027-01-12;2027-02-12;2027-03-12;2027-04-12;2027-05-12,,Calendário oficial Sefa-PR
+GO,cota_unica_vs_10x,finais 3-0,2027-01-15,8.0,2027-01-15;2027-02-15;2027-03-15;2027-04-15;2027-05-17;2027-06-15;2027-07-15;2027-08-16;2027-09-15;2027-10-15,,Sem Nota Fiscal Goiana; dia 15 com ajuste de fim de semana
+DF,cota_unica_vs_6x,finais 1-2,2027-02-22,10.0,2027-02-22;2027-03-22;2027-04-26;2027-05-20;2027-06-21;2027-07-26,,Portaria SEEC 832/2026 (ver divergência em a_verificar)
+RS,cota_unica_vs_6x,todos,2027-01-29,3.0,2027-01-29;2027-02-26;2027-03-31;2027-04-30;2027-05-31;2027-06-30,3.0;2.0;1.0;0;0;0,Só antecipação; sem Bom Motorista/Bom Cidadão (valem também no parcelado)
+BA,cota_unica_15_vs_5x,final 1,2027-02-12,15.0,2027-03-08;2027-04-08;2027-05-06;2027-06-08;2027-07-08,,Desconto máximo antecipado contra parcelamento do final 1
+BA,cota_unica_8_vs_5x,final 1,2027-03-08,8.0,2027-03-08;2027-04-08;2027-05-06;2027-06-08;2027-07-08,,Cota única na data da 1ª cota do final 1
+ES,cota_unica_vs_6x,finais 1-2,2027-04-01,15.0,2027-04-01;2027-05-03;2027-06-03;2027-07-05;2027-08-05;2027-09-06,,Decreto 6530-R/2026
+MS,cota_unica_vs_5x,todos,2026-12-28,15.0,2027-01-29;2027-02-26;2027-03-31;2027-04-30;2027-05-31,,Cota única antecipada em dezembro de 2026
+SE,cota_unica_10_vs_sem_desconto,finais 1-2,2027-03-31,10.0,2027-04-30,,Sem parcelamento estadual: compara com a cota sem desconto dos finais 1-2

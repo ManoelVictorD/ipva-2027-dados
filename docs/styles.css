@@ -1,0 +1,49 @@
+/* Identidade: preto-editorial + amarelo-mostarda + branco. */
+:root {
+  --preto: #111111;
+  --mostarda: #d9a404;
+  --mostarda-claro: #e3b505;
+  --branco: #ffffff;
+  --cinza: #f4f1e8;
+  --linha: #ddd6c4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--branco); color: var(--preto);
+  font-family: Georgia, "Times New Roman", serif; line-height: 1.55;
+}
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
+header { background: var(--preto); color: var(--branco); padding: 3rem 0 2.25rem;
+  border-bottom: 8px solid var(--mostarda); }
+.kicker { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem;
+  color: var(--mostarda-claro); font-family: Helvetica, Arial, sans-serif; }
+h1 { font-size: 3rem; margin: .2rem 0; line-height: 1.05; }
+h1 span { color: var(--mostarda-claro); }
+.sub { font-size: 1.12rem; max-width: 44rem; }
+.meta { font-family: Helvetica, Arial, sans-serif; font-size: .85rem; }
+.meta a { color: var(--mostarda-claro); }
+main { padding-top: 1.5rem; padding-bottom: 2rem; }
+h2 { border-bottom: 3px solid var(--preto); padding-bottom: .3rem;
+  margin-top: 2.5rem; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem; margin-top: 1.5rem; }
+.kpi { border: 2px solid var(--preto); padding: 1rem; background: var(--cinza); }
+.kpi .n { font-size: 2rem; font-weight: bold; }
+.kpi .l { font-family: Helvetica, Arial, sans-serif; font-size: .82rem; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1rem 0; }
+th { background: var(--preto); color: var(--mostarda-claro); text-align: left;
+  padding: .55rem; font-family: Helvetica, Arial, sans-serif; font-size: .82rem; }
+td { border-bottom: 1px solid var(--linha); padding: .5rem .55rem; }
+tr:nth-child(even) td { background: #fbf8ef; }
+.controles { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+  font-family: Helvetica, Arial, sans-serif; font-size: .9rem; margin: .75rem 0; }
+select, input { font: inherit; padding: .35rem; border: 2px solid var(--preto);
+  background: var(--branco); }
+.grafico { margin: 1rem 0; overflow-x: auto; }
+.nota { font-size: .88rem; color: #444; }
+.aviso { border-left: 8px solid var(--mostarda); background: #fffbe8;
+  padding: 1rem 1.25rem; margin: 2.5rem 0; }
+footer { border-top: 3px solid var(--preto); padding: 1.25rem;
+  font-size: .88rem; }
+a { color: #8a6400; }
+@media (max-width: 640px) { h1 { font-size: 2.1rem; } table { font-size: .82rem; } }
