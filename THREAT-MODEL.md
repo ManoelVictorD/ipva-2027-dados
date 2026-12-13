@@ -28,7 +28,7 @@
 | A06 Vulnerable Components | Dependências/actions | pip-audit, Dependabot, Socket, SBOM, SHA pins + actions.lock, Scorecard |
 | A07 Auth Failures | N/A | Sem autenticação |
 | A08 Software/Data Integrity | Build adulterado | CI reconstrói e compara `metricas.json`; hashes SHA-256 dos CSVs brutos nas métricas |
-| A09 Logging & Alerting | Sondagem silenciosa | Uptime horário com issue de alerta; canary token (A49, criação tentada em 13/12/2026) |
+| A49 canary | ✅ PLANTADA 13/12/2026 | https://canarytokens.com/traffic/l0enav0s8mcm5date2xtldywa/index.html — alerta ao e-mail de monitoramento; tipo URL, nunca credencial |
 | A10 SSRF | N/A | Nenhuma requisição a partir de entrada do usuário |
 
 ## Riscos residuais aceitos e registrados

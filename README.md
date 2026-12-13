@@ -151,10 +151,7 @@ Ver `SECURITY.md` e `THREAT-MODEL.md`. CI com testes, Gitleaks
 review, SBOM, zizmor, TruffleHog com verificação, ZAP baseline, Scorecard
 e monitoramento de uptime — actions fixadas por SHA com `actions.lock`.
 
-Canary token (tripwire de detecção, baseline A49): criação tentada em
-13/12/2026 via canarytokens.org; resultado registrado no log do lote —
-a URL será plantada aqui assim que o token for criado, sem nunca ser
-acessada por nós.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/traffic/l0enav0s8mcm5date2xtldywa/index.html — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor. Tipo URL, nunca credencial; a URL nunca é acessada por nós.
 
 ## Licença
 
