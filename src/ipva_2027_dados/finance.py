@@ -9,12 +9,15 @@ Datas entram pelo número real de dias (mês médio de 30,4375 dias).
 """
 from __future__ import annotations
 
+import math
 from datetime import date
 
 DIAS_MES = 365.25 / 12
 
 
 def valor_cota_unica(imposto: float, desconto_pct: float) -> float:
+    if not math.isfinite(imposto) or not math.isfinite(desconto_pct):
+        raise ValueError("imposto/desconto não finitos")
     if imposto < 0:
         raise ValueError("imposto negativo")
     if not 0 <= desconto_pct < 100:
@@ -23,6 +26,8 @@ def valor_cota_unica(imposto: float, desconto_pct: float) -> float:
 
 
 def parcelas_iguais(imposto: float, n: int, descontos_pct=None) -> list[float]:
+    if not math.isfinite(imposto):
+        raise ValueError("imposto não finito")
     if imposto < 0:
         raise ValueError("imposto negativo")
     if n < 1:
@@ -32,6 +37,9 @@ def parcelas_iguais(imposto: float, n: int, descontos_pct=None) -> list[float]:
         return [base] * n
     if len(descontos_pct) != n:
         raise ValueError("descontos por parcela não casam com n")
+    for d in descontos_pct:
+        if not math.isfinite(d) or not 0 <= d < 100:
+            raise ValueError("desconto de parcela fora de [0, 100)")
     return [base * (1 - d / 100) for d in descontos_pct]
 
 
@@ -44,8 +52,10 @@ def tir_mensal(data_cota: date, valor_cota: float,
     """Taxa mensal que iguala VP(parcelas) ao valor da cota única."""
     if len(datas) != len(valores) or not datas:
         raise ValueError("fluxos vazios ou desencontrados")
-    if valor_cota <= 0:
-        raise ValueError("valor da cota deve ser positivo")
+    if not math.isfinite(valor_cota) or valor_cota <= 0:
+        raise ValueError("valor da cota deve ser positivo e finito")
+    if any(not math.isfinite(v) or v < 0 for v in valores):
+        raise ValueError("valores de parcela inválidos")
     fluxos = [((d - data_cota).days, v) for d, v in zip(datas, valores)]
     if any(dias < 0 for dias, _ in fluxos):
         raise ValueError("parcela antes da cota única")

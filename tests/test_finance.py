@@ -84,3 +84,22 @@ def test_simular_desconto_maior_maior_custo():
     datas = [date(2027, m, 15) for m in range(1, 7)]
     assert (simular(1000, 15, datas[0], datas)["custo_efetivo_anual_pct"]
             > simular(1000, 3, datas[0], datas)["custo_efetivo_anual_pct"])
+
+
+# --- Auditoria 13/12: regressões I3 ---
+import math as _math
+from datetime import date as _date
+
+import pytest as _pytest
+from ipva_2027_dados.finance import parcelas_iguais as _pi, simular as _sim
+
+
+def test_nan_e_infinito_rejeitados():
+    datas = [_date(2027, 1, 10), _date(2027, 2, 10)]
+    for valor in (_math.nan, _math.inf, -_math.inf):
+        with _pytest.raises(ValueError):
+            _sim(valor, 10, _date(2027, 1, 10), datas)
+    with _pytest.raises(ValueError):
+        _pi(1000, 2, [-50, 150])
+    with _pytest.raises(ValueError):
+        _pi(1000, 2, [_math.nan, 0])

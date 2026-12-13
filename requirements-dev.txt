@@ -2,7 +2,7 @@
 -r requirements.txt
 pytest==9.2.0
 pip-audit==2.10.1
-nbformat
-nbconvert
-ipykernel
-jupyter_client
+nbformat==5.10.4
+nbconvert==7.16.6
+ipykernel==6.29.5
+jupyter_client==8.6.3

@@ -109,7 +109,8 @@ def build(gerado_em: str = "2026-12-13") -> dict:
                  "a_verificar"):
         con.execute(
             f"CREATE TABLE {nome} AS SELECT * FROM "
-            f"read_csv_auto('{RAW / (nome + '.csv')}', header=true)")
+            "read_csv_auto(?, header=true)",
+            [str(RAW / (nome + ".csv"))])
     con.close()
 
     with open(PROCESSED / "simulacao.csv", "w", newline="",

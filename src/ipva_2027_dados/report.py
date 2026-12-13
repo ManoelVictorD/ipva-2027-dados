@@ -44,12 +44,18 @@ def render() -> Path:
         f"<td>{html.escape(e['primeiro_vencimento'])}</td>"
         f"<td>{html.escape(e['ato_oficial'])}</td></tr>"
         for e in m["estados"])
-    fontes = "".join(
-        f'<li><a href="{html.escape(f["url"], quote=True)}">'
-        f'{html.escape(f["titulo"])}</a> — {html.escape(f["editor"])}, '
-        f'publicado em {html.escape(f["data_publicacao"])}, '
-        f'acessado em {html.escape(f["data_acesso"])}</li>'
-        for f in m["fontes"])
+    def _fonte_li(f):
+        titulo = html.escape(f["titulo"])
+        # Defesa em profundidade: só vira link se for https; qualquer
+        # outro esquema (ex.: javascript:) sai como texto puro.
+        if f["url"].startswith("https://"):
+            titulo = (f'<a href="{html.escape(f["url"], quote=True)}">'
+                      f'{titulo}</a>')
+        return (f"<li>{titulo} — {html.escape(f['editor'])}, "
+                f"publicado em {html.escape(f['data_publicacao'])}, "
+                f"acessado em {html.escape(f['data_acesso'])}</li>")
+
+    fontes = "".join(_fonte_li(f) for f in m["fontes"])
     doc = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>

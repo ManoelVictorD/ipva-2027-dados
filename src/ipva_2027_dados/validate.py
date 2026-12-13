@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import re
+from urllib.parse import urlparse
 from datetime import date
 from pathlib import Path
 
@@ -47,9 +48,12 @@ def ler_csv(caminho: Path, colunas: list[str]) -> list[dict]:
         for chave, valor in linha.items():
             if not isinstance(valor, str) or len(valor) > MAX_CAMPO:
                 raise ErroValidacao(f"{caminho.name}:{i}: campo inválido")
-            # Neutraliza injeção de fórmula em planilha.
-            if valor[:1] in ("=", "+", "@") or (
-                    valor[:1] == "-" and not re.fullmatch(r"-\d+(\.\d+)?", valor)):
+            # Neutraliza injeção de fórmula em planilha. A checagem roda
+            # sobre o valor já sem espaços das pontas: " =2+5" ou
+            # "\t=2+5" virariam fórmula ao gravar o CSV processado.
+            limpo = valor.strip()
+            if limpo[:1] in ("=", "+", "@", "|") or (
+                    limpo[:1] == "-" and not re.fullmatch(r"-\d+(\.\d+)?", limpo)):
                 raise ErroValidacao(f"{caminho.name}:{i}: fórmula suspeita")
         linhas.append({k: v.strip() for k, v in linha.items()})
     return linhas
@@ -84,8 +88,11 @@ def validar_fontes(linhas: list[dict]) -> dict[str, dict]:
             raise ErroValidacao(f"fonte_id inválido: {fid!r}")
         if fid in fontes:
             raise ErroValidacao(f"fonte duplicada: {fid}")
-        if not linha["url"].startswith("https://"):
-            raise ErroValidacao(f"{fid}: URL não é https")
+        url = linha["url"]
+        partes = urlparse(url)
+        if (partes.scheme != "https" or not partes.netloc
+                or any(c in url for c in ' \t\r\n"\'<>')):
+            raise ErroValidacao(f"{fid}: URL inválida ou não https")
         _data(linha["data_publicacao"], fid)
         _data(linha["data_acesso"], fid)
         fontes[fid] = linha
@@ -119,9 +126,34 @@ def validar_estados(linhas: list[dict], fontes: dict) -> list[dict]:
     return linhas
 
 
+MODALIDADES = {
+    "parcela", "vencimento_sem_antecipacao", "cota_unica_sem_desconto",
+    "cota_unica_desconto", "cota_unica_desconto_1pct",
+    "cota_unica_desconto_2pct", "cota_unica_desconto_3pct",
+    "cota_unica_desconto_8pct", "cota_unica_desconto_15pct",
+}
+STATUS_A_VERIFICAR = {
+    "SEM_CALENDARIO_CONFIRMADO", "PARCIAL_SEM_DATAS",
+    "DIVERGENCIA_DATAS_INTERMEDIARIAS", "DIVERGENCIA_FINAL_8",
+    "ALIQUOTA_EM_FAIXA",
+}
+
+
 def validar_calendario(linhas: list[dict], fontes: dict,
                        ufs_confirmadas: set) -> list[dict]:
+    vistos = set()
     for linha in linhas:
+        chave = (linha["uf"], linha["final_placa"], linha["modalidade"],
+                 linha["numero_parcela"])
+        if chave in vistos:
+            raise ErroValidacao(f"calendário duplicado: {chave}")
+        vistos.add(chave)
+        if linha["modalidade"] not in MODALIDADES:
+            raise ErroValidacao(
+                f"modalidade desconhecida: {linha['modalidade']!r}")
+        if not re.fullmatch(r"(\d|\d-\d|todos)", linha["final_placa"]):
+            raise ErroValidacao(
+                f"final_placa inválido: {linha['final_placa']!r}")
         if linha["uf"] not in ufs_confirmadas:
             raise ErroValidacao(
                 f"calendário de UF não confirmada: {linha['uf']}")
@@ -141,6 +173,10 @@ def validar_calendario(linhas: list[dict], fontes: dict,
 def validar_a_verificar(linhas: list[dict], ufs_confirmadas: set) -> list[dict]:
     for linha in linhas:
         uf = linha["uf"]
+        if uf not in UFS:
+            raise ErroValidacao(f"UF inválida em a_verificar: {uf!r}")
+        if linha["status"] not in STATUS_A_VERIFICAR:
+            raise ErroValidacao(f"status desconhecido: {linha['status']!r}")
         # Divergências de UF confirmada podem constar; calendário não.
         if linha["status"].startswith("SEM_") and uf in ufs_confirmadas:
             raise ErroValidacao(f"{uf} confirmado e sem calendário ao mesmo tempo")
@@ -154,11 +190,16 @@ def validar_cenarios(linhas: list[dict], ufs_confirmadas: set) -> list[dict]:
     for linha in linhas:
         if linha["uf"] not in ufs_confirmadas:
             raise ErroValidacao(f"cenário de UF não confirmada: {linha['uf']}")
-        _data(linha["data_cota_unica"], linha["uf"])
+        cota = _data(linha["data_cota_unica"], linha["uf"])
         _pct(linha["desconto_pct"], linha["uf"])
-        datas = linha["datas_parcelas"].split(";")
-        for d in datas:
-            _data(d, linha["uf"])
+        datas = [_data(d, linha["uf"])
+                 for d in linha["datas_parcelas"].split(";")]
+        if any(d < cota for d in datas):
+            raise ErroValidacao(
+                f"{linha['uf']}: parcela antes da cota única")
+        if any(b <= a for a, b in zip(datas, datas[1:])):
+            raise ErroValidacao(
+                f"{linha['uf']}: datas de parcelas não crescentes")
         if linha["descontos_parcelas_pct"]:
             descontos = linha["descontos_parcelas_pct"].split(";")
             if len(descontos) != len(datas):
