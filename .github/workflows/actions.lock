@@ -19,6 +19,8 @@
 # - nenhuma outra ação é composta por outras actions.
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/canary-trava.yml':
+        - 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262'
     '.github/workflows/pre-commit.yml':
         - 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262'
         - 'pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd'
