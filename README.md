@@ -156,3 +156,6 @@ e monitoramento de uptime — actions fixadas por SHA com `actions.lock`.
 ## Licença
 
 MIT — ver `LICENSE`. Dados de atos oficiais estaduais, de domínio público.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
