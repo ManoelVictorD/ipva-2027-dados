@@ -73,7 +73,7 @@ python scripts/build_dataset.py   # valida, simula, gera metricas.json + DuckDB
 python scripts/analyze.py         # cross-check DuckDB x Polars
 python scripts/render_dashboard.py
 python scripts/render_report.py
-python -m pytest -q               # 38 testes
+python -m pytest -q               # 84 testes
 ```
 
 Notebook executável: `notebooks/ipva-2027.ipynb`
@@ -141,7 +141,7 @@ src/               validação, simulação financeira, build, relatório
 scripts/           build, análise, renders, notebook (1 comando cada)
 docs/              demo GitHub Pages (preto-editorial + mostarda + branco)
 report/            relatório estático sem JS
-tests/             38 testes (parsing, finanças, agregações, fuzz, demo)
+tests/             84 testes (parsing, finanças, agregações, fuzz, demo)
 ```
 
 ## Segurança
