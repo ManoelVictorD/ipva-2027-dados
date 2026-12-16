@@ -1,0 +1,18 @@
+{
+ "ids": [
+  "versao",
+  "gerado",
+  "kpi-confirmadas",
+  "kpi-averificar",
+  "kpi-desconto",
+  "kpi-parcelas",
+  "grafico-custo",
+  "filtro-uf",
+  "valor-veiculo",
+  "tabela-simulacao",
+  "tabela-estados",
+  "cal-uf",
+  "tabela-calendario",
+  "tabela-averificar"
+ ]
+}
