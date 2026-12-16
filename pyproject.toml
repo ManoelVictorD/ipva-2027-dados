@@ -35,7 +35,7 @@ testpaths = ["tests"]
 source = ["src/ipva_2027_dados"]
 
 [tool.coverage.report]
-fail_under = 95
+fail_under = 98
 show_missing = true
 
 [tool.mutmut]

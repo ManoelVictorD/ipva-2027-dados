@@ -53,8 +53,8 @@ GAPs abertos nesta data (dono Pôti, prazo 2026-12-21): Acessibilidade, Visual/r
 ## Elevação onda 1 — 16/12/2026
 
 - Coverage: coverage.py 7.18.0 no CI (`python -m coverage run -m pytest -q && python -m coverage report`),
-  medido 98% em src/ipva_2027_dados, threshold ratchet 95% em
-  pyproject `[tool.coverage.report] fail_under` (margem de ambiente; meta ≥90 em subida).
+  medido 98% em src/ipva_2027_dados, threshold ratchet 98% (= medido, A82) em
+  pyproject `[tool.coverage.report] fail_under` (meta ≥90 em subida).
 - Frescor: `gerado_em` em data/processed/metricas.json com validade de 180 dias
   conferida em tests/test_elevacao.py — CI falha quando vence.
 - innerHTML: ocorrências confirmadas com `esc()` em todo dado interpolado;
