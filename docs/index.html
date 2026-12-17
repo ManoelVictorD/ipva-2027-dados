@@ -37,14 +37,15 @@
     <p>Para cada cenário, a taxa que iguala o valor presente das parcelas à
     cota única com desconto, anualizada. É o “juro implícito” de parcelar:
     se o seu dinheiro rende menos que isso, a cota única vence.</p>
-    <div id="grafico-custo" class="grafico"></div>
+    <div id="grafico-custo" class="grafico"><p class="estado-carregando" data-estado="carregando" role="status" aria-busy="true">Carregando os calendários oficiais do IPVA 2027…</p></div>
+    <p id="estado-erro" class="estado-erro" data-estado="erro" role="alert" hidden></p>
     <div class="controles">
       <label for="filtro-uf">Filtrar por UF:</label>
       <select id="filtro-uf"><option value="">todas</option></select>
       <label for="valor-veiculo">Valor do veículo (R$):</label>
       <input id="valor-veiculo" type="number" min="0" step="1000" value="80000">
     </div>
-    <table id="tabela-simulacao">
+    <table id="tabela-simulacao" tabindex="0" aria-label="Simulação à vista versus parcelado (área rolável)">
       <thead><tr><th>UF</th><th>Cenário</th><th>Desconto</th><th>Parcelas</th>
       <th>Cota única*</th><th>Custo efetivo</th><th>Imposto no seu veículo</th>
       <th>Economia à vista</th></tr></thead><tbody></tbody>
@@ -59,7 +60,7 @@
 
   <section>
     <h2>Estados confirmados</h2>
-    <table id="tabela-estados">
+    <table id="tabela-estados" tabindex="0" aria-label="Estados confirmados (área rolável)">
       <thead><tr><th>UF</th><th>Estado</th><th>Alíquota passeio</th>
       <th>Desconto à vista</th><th>Parcelas máx.</th><th>1º vencimento</th>
       <th>Ato oficial</th></tr></thead><tbody></tbody>
@@ -83,7 +84,7 @@
     <p>Estas UFs não tinham calendário oficial do IPVA 2027 localizado em
     fonte primária até 13/12/2026. Não estimamos datas: elas entram quando
     o ato oficial sair.</p>
-    <table id="tabela-averificar">
+    <table id="tabela-averificar" tabindex="0" aria-label="Estados a verificar (área rolável)">
       <thead><tr><th>UF</th><th>Estado</th><th>Status</th><th>Motivo</th></tr></thead>
       <tbody></tbody>
     </table>

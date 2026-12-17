@@ -8,6 +8,16 @@ if (window.top !== window.self) {
 }
 
 var D = window.DADOS;
+if (!D || !D.agregados) {
+  var erroEl = document.getElementById("estado-erro");
+  if (erroEl) {
+    erroEl.hidden = false;
+    erroEl.textContent = "Erro: os dados do IPVA 2027 não carregaram. Nenhum calendário é afirmado sem a base oficial — recarregue a página para tentar de novo.";
+  }
+  var carregandoEl = document.querySelector("[data-estado='carregando']");
+  if (carregandoEl) carregandoEl.remove();
+  // erro já exibido na UI; sem exceção não tratada (console-zero)
+} else {
 var A = D.agregados;
 
 function esc(valor) {
@@ -81,6 +91,13 @@ Object.keys(aliquotas).sort().forEach(function (uf) {
 function renderSimulacao() {
   var uf = filtro.value;
   var valorVeiculo = Number(el("valor-veiculo").value) || 0;
+  var erroEl2 = el("estado-erro");
+  if (valorVeiculo < 0) {
+    erroEl2.hidden = false;
+    erroEl2.textContent = "Erro: o valor do veículo não pode ser negativo. Corrija o valor para ver a simulação.";
+    return;
+  }
+  if (erroEl2 && !erroEl2.dataset.dados) erroEl2.hidden = true;
   var linhas = D.simulacoes.filter(function (s) {
     return !uf || s.uf === uf;
   }).map(function (s) {
@@ -114,15 +131,26 @@ el("tabela-estados").querySelector("tbody").innerHTML =
 
 /* Calendário por UF */
 var calUf = el("cal-uf");
-Object.keys(aliquotas).sort().forEach(function (uf) {
+var ufsCalendario = Object.keys(aliquotas);
+(D.a_verificar || []).forEach(function (l) {
+  if (l.uf && ufsCalendario.indexOf(l.uf) === -1) ufsCalendario.push(l.uf);
+});
+ufsCalendario.sort().forEach(function (uf) {
   var op = document.createElement("option");
   op.value = uf; op.textContent = uf;
   calUf.appendChild(op);
 });
 function renderCalendario() {
   var uf = calUf.value;
+  var linhasCal = D.calendario.filter(function (c) { return c.uf === uf; });
+  if (!linhasCal.length) {
+    el("tabela-calendario").querySelector("tbody").innerHTML =
+      '<tr><td colspan="4" data-estado="vazio">Nenhum calendário confirmado para ' + esc(uf) +
+      ' ainda — sem data estimada. Escolha outra UF ou volte quando o ato oficial sair.</td></tr>';
+    return;
+  }
   el("tabela-calendario").querySelector("tbody").innerHTML =
-    D.calendario.filter(function (c) { return c.uf === uf; })
+    linhasCal
       .map(function (c) {
         return "<tr><td>" + esc(c.final_placa) + "</td><td>" +
           esc(c.modalidade.replace(/_/g, " ")) + "</td><td>" +
@@ -140,3 +168,4 @@ el("tabela-averificar").querySelector("tbody").innerHTML =
       "</td><td>" + esc(l.status.replace(/_/g, " ")) + "</td><td>" +
       esc(l.motivo) + "</td></tr>";
   }).join("");
+} // fim do else (dados presentes)

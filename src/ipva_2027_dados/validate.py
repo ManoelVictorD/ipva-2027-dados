@@ -242,5 +242,5 @@ def validar_tudo(raw: Path) -> dict:
     if ufs | sem_calendario != UFS:
         faltam = sorted(UFS - (ufs | sem_calendario))
         raise ErroValidacao(f"UFs sem classificação: {faltam}")
-    dados["fontes_dict"] = fontes
-    return dados
+    resultado: dict = {**dados, "fontes_dict": fontes}
+    return resultado

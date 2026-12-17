@@ -55,3 +55,10 @@ section,article,.card,.cartao{border-radius:4px}
 button,.botao{border-radius:4px}
 header{border-bottom:4px solid #14532d}
 table{display:block;max-width:100%;overflow-x:auto}
+
+/* Estados da UI (A95) na identidade editorial do IPVA em dados. */
+.estado-carregando{font-weight:700}
+.estado-carregando::after{content:"";display:block;height:12px;margin-top:8px;border-radius:6px;background:linear-gradient(90deg,#e7e5e4 25%,#fef3c7 50%,#e7e5e4 75%);background-size:200% 100%;animation:brilho-ipva 1.4s ease-in-out infinite}
+@keyframes brilho-ipva{from{background-position:120% 0}to{background-position:-80% 0}}
+@media (prefers-reduced-motion: reduce){.estado-carregando::after{animation:none}}
+.estado-erro{border:1px solid #b45309;background:#fffbeb;border-radius:10px;padding:12px;font-weight:600}

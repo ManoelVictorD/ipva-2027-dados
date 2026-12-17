@@ -1,0 +1,29 @@
+{
+  "dir": "docs",
+  "base": "/",
+  "toolsDir": "tools-axe",
+  "entry": "index.html",
+  "keyText": "IPVA",
+  "estados": {
+    "carregando": {
+      "delay": "**/app.js"
+    },
+    "vazio": {
+      "steps": [
+        {
+          "evaluate": "() => { const comCal=new Set(window.DADOS.calendario.map(c=>c.uf)); const s=document.getElementById('cal-uf'); const sem=[...s.options].map(o=>o.value).find(v=>!comCal.has(v)); if(sem){s.value=sem; s.dispatchEvent(new Event('change'));} }"
+        }
+      ],
+      "assertText": "Nenhum calendário confirmado"
+    },
+    "erro": {
+      "abort": "**/data.js",
+      "assertText": "Erro: os dados do IPVA 2027 não carregaram"
+    }
+  },
+  "baseline": "tests/visual/baseline-1440.png",
+  "maxDiffRatio": 0.045,
+  "axeMaxGraves": 0,
+  "overflowMaxPx": 1,
+  "settleMs": 700
+}
