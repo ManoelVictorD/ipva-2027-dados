@@ -73,8 +73,7 @@ def _cross_check_duckdb_polars(dados: dict, simulacoes: list[dict]) -> dict:
     linha = con.execute(
         "SELECT avg(desconto), max(desconto), max(parcelas) FROM estados"
     ).fetchone()
-    if linha is None:
-        raise RuntimeError("DuckDB não devolveu agregados dos estados")
+    assert linha is not None, "DuckDB não devolveu agregados dos estados"
     media_duck, max_desc, max_parc = linha
     if abs(media_polars - media_duck) > 1e-9:
         raise RuntimeError("DuckDB e Polars divergem na média de desconto")
