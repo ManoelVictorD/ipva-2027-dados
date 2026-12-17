@@ -16,7 +16,6 @@ if (!D || !D.agregados) {
   }
   var carregandoEl = document.querySelector("[data-estado='carregando']");
   if (carregandoEl) carregandoEl.remove();
-  // erro já exibido na UI; sem exceção não tratada (console-zero)
 } else {
 var A = D.agregados;
 
