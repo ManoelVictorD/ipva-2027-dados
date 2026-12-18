@@ -3,6 +3,7 @@ DuckDB + Polars (cross-check) e gera data/processed/ + metricas.json.
 
 Um comando:  python scripts/build_dataset.py
 """
+
 from __future__ import annotations
 
 import csv
@@ -26,32 +27,39 @@ def _simulacoes(dados: dict) -> list[dict]:
     estados = {e["uf"]: e for e in dados["estados_confirmados.csv"]}
     saida = []
     for c in dados["simulacao_cenarios.csv"]:
-        datas = [date.fromisoformat(d)
-                 for d in c["datas_parcelas"].split(";")]
-        descontos = ([float(d) for d in
-                      c["descontos_parcelas_pct"].split(";")]
-                     if c["descontos_parcelas_pct"] else None)
-        r = simular(IMPOSTO_REFERENCIA, float(c["desconto_pct"]),
-                    date.fromisoformat(c["data_cota_unica"]), datas,
-                    descontos)
+        datas = [date.fromisoformat(d) for d in c["datas_parcelas"].split(";")]
+        descontos = (
+            [float(d) for d in c["descontos_parcelas_pct"].split(";")]
+            if c["descontos_parcelas_pct"]
+            else None
+        )
+        r = simular(
+            IMPOSTO_REFERENCIA,
+            float(c["desconto_pct"]),
+            date.fromisoformat(c["data_cota_unica"]),
+            datas,
+            descontos,
+        )
         aliq = estados[c["uf"]]["aliquota_passeio_pct"]
-        imposto_exemplo = (VALOR_VEICULO_EXEMPLO * float(aliq) / 100
-                           if aliq else None)
-        saida.append({
-            "uf": c["uf"],
-            "estado": estados[c["uf"]]["estado"],
-            "cenario": c["cenario"],
-            "grupo_representativo": c["grupo_representativo"],
-            "data_cota_unica": c["data_cota_unica"],
-            "desconto_pct": float(c["desconto_pct"]),
-            **r,
-            "imposto_veiculo_80k": (round(imposto_exemplo, 2)
-                                    if imposto_exemplo else None),
-            "economia_veiculo_80k": (
-                round(imposto_exemplo * float(c["desconto_pct"]) / 100, 2)
-                if imposto_exemplo else None),
-            "obs": c["obs"],
-        })
+        imposto_exemplo = VALOR_VEICULO_EXEMPLO * float(aliq) / 100 if aliq else None
+        saida.append(
+            {
+                "uf": c["uf"],
+                "estado": estados[c["uf"]]["estado"],
+                "cenario": c["cenario"],
+                "grupo_representativo": c["grupo_representativo"],
+                "data_cota_unica": c["data_cota_unica"],
+                "desconto_pct": float(c["desconto_pct"]),
+                **r,
+                "imposto_veiculo_80k": (round(imposto_exemplo, 2) if imposto_exemplo else None),
+                "economia_veiculo_80k": (
+                    round(imposto_exemplo * float(c["desconto_pct"]) / 100, 2)
+                    if imposto_exemplo
+                    else None
+                ),
+                "obs": c["obs"],
+            }
+        )
     saida.sort(key=lambda s: -s["custo_efetivo_anual_pct"])
     return saida
 
@@ -62,11 +70,13 @@ def _cross_check_duckdb_polars(dados: dict, simulacoes: list[dict]) -> dict:
     import polars as pl
 
     estados = dados["estados_confirmados.csv"]
-    df = pl.DataFrame({
-        "uf": [e["uf"] for e in estados],
-        "desconto": [float(e["desconto_avista_pct"]) for e in estados],
-        "parcelas": [int(e["parcelas_max"]) for e in estados],
-    })
+    df = pl.DataFrame(
+        {
+            "uf": [e["uf"] for e in estados],
+            "desconto": [float(e["desconto_avista_pct"]) for e in estados],
+            "parcelas": [int(e["parcelas_max"]) for e in estados],
+        }
+    )
     media_polars = df["desconto"].mean()
     con = duckdb.connect(":memory:")
     con.register("estados", df.to_arrow())
@@ -80,18 +90,21 @@ def _cross_check_duckdb_polars(dados: dict, simulacoes: list[dict]) -> dict:
     cal = dados["calendario.csv"]
     return {
         "ufs_confirmadas": len(estados),
-        "ufs_a_verificar": len({l["uf"] for l in dados["a_verificar.csv"]
-                                if l["status"].startswith(("SEM_", "PARCIAL"))}),
+        "ufs_a_verificar": len(
+            {
+                l["uf"]
+                for l in dados["a_verificar.csv"]
+                if l["status"].startswith(("SEM_", "PARCIAL"))
+            }
+        ),
         "linhas_calendario": len(cal),
         "desconto_medio_pct": round(media_duck, 2),
         "desconto_maximo_pct": max_desc,
         "parcelas_maximo": max_parc,
         "cenario_maior_custo": simulacoes[0]["uf"],
-        "maior_custo_efetivo_anual_pct":
-            simulacoes[0]["custo_efetivo_anual_pct"],
+        "maior_custo_efetivo_anual_pct": simulacoes[0]["custo_efetivo_anual_pct"],
         "cenario_menor_custo": simulacoes[-1]["uf"],
-        "menor_custo_efetivo_anual_pct":
-            simulacoes[-1]["custo_efetivo_anual_pct"],
+        "menor_custo_efetivo_anual_pct": simulacoes[-1]["custo_efetivo_anual_pct"],
     }
 
 
@@ -103,20 +116,19 @@ def build(gerado_em: str = "2026-12-13") -> dict:
 
     # DuckDB persistido (gerado, não commitado) para exploração.
     import duckdb
+
     db_path = PROCESSED / "ipva2027.duckdb"
     if db_path.exists():
         db_path.unlink()
     con = duckdb.connect(str(db_path))
-    for nome in ("estados_confirmados", "calendario", "fontes",
-                 "a_verificar"):
+    for nome in ("estados_confirmados", "calendario", "fontes", "a_verificar"):
         con.execute(
-            f"CREATE TABLE {nome} AS SELECT * FROM "
-            "read_csv_auto(?, header=true)",
-            [str(RAW / (nome + ".csv"))])
+            f"CREATE TABLE {nome} AS SELECT * FROM read_csv_auto(?, header=true)",
+            [str(RAW / (nome + ".csv"))],
+        )
     con.close()
 
-    with open(PROCESSED / "simulacao.csv", "w", newline="",
-              encoding="utf-8") as fh:
+    with open(PROCESSED / "simulacao.csv", "w", newline="", encoding="utf-8") as fh:
         campos = list(simulacoes[0].keys())
         w = csv.DictWriter(fh, fieldnames=campos, lineterminator="\n")
         w.writeheader()
@@ -141,6 +153,6 @@ def build(gerado_em: str = "2026-12-13") -> dict:
         "hashes_raw_sha256": hashes,
     }
     (PROCESSED / "metricas.json").write_text(
-        json.dumps(metricas, ensure_ascii=False, indent=2, sort_keys=True)
-        + "\n", encoding="utf-8")
+        json.dumps(metricas, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     return metricas

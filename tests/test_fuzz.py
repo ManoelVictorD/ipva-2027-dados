@@ -1,10 +1,8 @@
 """Fuzzing do parser de CSV (baseline A46): entrada hostil nunca pode
 quebrar com exceção não tratada nem passar como dado válido."""
+
 import random
 import string
-from pathlib import Path
-
-import pytest
 
 from ipva_2027_dados.validate import COLUNAS, ErroValidacao, ler_csv
 
@@ -23,8 +21,7 @@ def _tentar(tmp_path, conteudo: bytes):
 def test_fuzz_bytes_aleatorios(tmp_path):
     rng = random.Random(20261213)
     for _ in range(200):
-        conteudo = bytes(rng.randrange(256)
-                         for _ in range(rng.randrange(0, 500)))
+        conteudo = bytes(rng.randrange(256) for _ in range(rng.randrange(0, 500)))
         _tentar(tmp_path, conteudo)  # só ErroValidacao é aceitável
 
 
@@ -36,14 +33,12 @@ def test_fuzz_linhas_mutadas(tmp_path):
         for _ in range(rng.randrange(1, 8)):
             i = rng.randrange(len(chars))
             chars[i] = rng.choice(string.printable)
-        conteudo = (CABECALHO + "\n" + "".join(chars) + "\n").encode(
-            "utf-8", "ignore")
+        conteudo = (CABECALHO + "\n" + "".join(chars) + "\n").encode("utf-8", "ignore")
         _tentar(tmp_path, conteudo)
 
 
 def test_fuzz_campo_gigante(tmp_path):
-    conteudo = (CABECALHO + "\nSP," + "A" * 5000 +
-                ",parcela,1,2027-01-11,x\n").encode()
+    conteudo = (CABECALHO + "\nSP," + "A" * 5000 + ",parcela,1,2027-01-11,x\n").encode()
     assert _tentar(tmp_path, conteudo) is None
 
 

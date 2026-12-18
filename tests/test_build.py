@@ -33,8 +33,12 @@ def test_simulacoes_ordenadas_por_custo():
 def test_hashes_presentes():
     m = build()
     assert set(m["hashes_raw_sha256"]) == {
-        "a_verificar.csv", "calendario.csv", "estados_confirmados.csv",
-        "fontes.csv", "simulacao_cenarios.csv"}
+        "a_verificar.csv",
+        "calendario.csv",
+        "estados_confirmados.csv",
+        "fontes.csv",
+        "simulacao_cenarios.csv",
+    }
 
 
 def test_metricas_json_valido():

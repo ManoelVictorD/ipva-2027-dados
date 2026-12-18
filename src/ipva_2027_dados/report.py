@@ -3,6 +3,7 @@
 Sem JavaScript, sem requisição externa, CSP via meta (sem
 frame-ancestors — baseline A39: diretiva só de header nunca vai à meta).
 """
+
 from __future__ import annotations
 
 import html
@@ -23,8 +24,7 @@ def _pct(v) -> str:
 
 
 def render() -> Path:
-    m = json.loads((RAIZ / "data/processed/metricas.json")
-                   .read_text(encoding="utf-8"))
+    m = json.loads((RAIZ / "data/processed/metricas.json").read_text(encoding="utf-8"))
     a = m["agregados"]
     linhas_sim = "".join(
         "<tr>"
@@ -34,7 +34,8 @@ def render() -> Path:
         f"<td>{_pct(s['tir_mensal_pct'])} a.m.</td>"
         f"<td><strong>{_pct(s['custo_efetivo_anual_pct'])} a.a.</strong></td>"
         f"<td>{_brl(s['economia_veiculo_80k'])}</td></tr>"
-        for s in m["simulacoes"])
+        for s in m["simulacoes"]
+    )
     linhas_est = "".join(
         "<tr>"
         f"<td>{html.escape(e['uf'])}</td><td>{html.escape(e['estado'])}</td>"
@@ -43,17 +44,20 @@ def render() -> Path:
         f"<td>{html.escape(e['parcelas_max'])}</td>"
         f"<td>{html.escape(e['primeiro_vencimento'])}</td>"
         f"<td>{html.escape(e['ato_oficial'])}</td></tr>"
-        for e in m["estados"])
+        for e in m["estados"]
+    )
+
     def _fonte_li(f):
         titulo = html.escape(f["titulo"])
         # Defesa em profundidade: só vira link se for https; qualquer
         # outro esquema (ex.: javascript:) sai como texto puro.
         if f["url"].startswith("https://"):
-            titulo = (f'<a href="{html.escape(f["url"], quote=True)}">'
-                      f'{titulo}</a>')
-        return (f"<li>{titulo} — {html.escape(f['editor'])}, "
-                f"publicado em {html.escape(f['data_publicacao'])}, "
-                f"acessado em {html.escape(f['data_acesso'])}</li>")
+            titulo = f'<a href="{html.escape(f["url"], quote=True)}">{titulo}</a>'
+        return (
+            f"<li>{titulo} — {html.escape(f['editor'])}, "
+            f"publicado em {html.escape(f['data_publicacao'])}, "
+            f"acessado em {html.escape(f['data_acesso'])}</li>"
+        )
 
     fontes = "".join(_fonte_li(f) for f in m["fontes"])
     doc = f"""<!DOCTYPE html>
@@ -79,16 +83,16 @@ td{{border-bottom:1px solid #ddd;padding:.45rem .5rem}}
 </head>
 <body>
 <header><h1>IPVA <span>2027</span> em dados</h1>
-<p>Calendários confirmados em fonte oficial até {html.escape(m['gerado_em'])} —
-{a['ufs_confirmadas']} UFs na vitrine, {a['ufs_a_verificar']} aguardando
+<p>Calendários confirmados em fonte oficial até {html.escape(m["gerado_em"])} —
+{a["ufs_confirmadas"]} UFs na vitrine, {a["ufs_a_verificar"]} aguardando
 publicação oficial (fora da análise, sem estimativa).</p></header>
 <main>
 <section class="kpis">
-<div class="kpi"><b>{a['ufs_confirmadas']}</b>UFs confirmadas</div>
-<div class="kpi"><b>{_pct(a['desconto_maximo_pct'])}</b>maior desconto à vista</div>
-<div class="kpi"><b>{a['parcelas_maximo']}x</b>maior parcelamento</div>
-<div class="kpi"><b>{_pct(a['maior_custo_efetivo_anual_pct'])} a.a.</b>
-custo efetivo de parcelar ({html.escape(a['cenario_maior_custo'])})</div>
+<div class="kpi"><b>{a["ufs_confirmadas"]}</b>UFs confirmadas</div>
+<div class="kpi"><b>{_pct(a["desconto_maximo_pct"])}</b>maior desconto à vista</div>
+<div class="kpi"><b>{a["parcelas_maximo"]}x</b>maior parcelamento</div>
+<div class="kpi"><b>{_pct(a["maior_custo_efetivo_anual_pct"])} a.a.</b>
+custo efetivo de parcelar ({html.escape(a["cenario_maior_custo"])})</div>
 </section>
 <h2>À vista vs parcelado: o custo de abrir mão do desconto</h2>
 <p>Simulação por R$ 1.000 de imposto. A TIR mensal iguala o valor presente
@@ -111,8 +115,8 @@ parcelar com o estado mesmo assim. Programas por comportamento
 (Bom Motorista/Cidadão no RS, Nota Fiscal Goiana em GO) ficam fora da
 simulação-base e só aumentam a vantagem da cota única onde se somam.</p></div>
 <h2>Fontes</h2><ul>{fontes}</ul>
-<p>Dataset v{html.escape(m['versao'])} · gerado em
-{html.escape(m['gerado_em'])} · reproduzível com
+<p>Dataset v{html.escape(m["versao"])} · gerado em
+{html.escape(m["gerado_em"])} · reproduzível com
 <code>python scripts/build_dataset.py</code>.</p>
 </main>
 </body>

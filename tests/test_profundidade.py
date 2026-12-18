@@ -87,8 +87,7 @@ def test_tir_negativa_quando_parcelas_somam_menos_que_a_cota():
     tir = tir_mensal(D, 1000, datas, [150] * 6)  # soma 900 < 1000
     assert tir < 0
     # Confere a definição: VP(tir) == cota (mês médio de 30,4375 dias).
-    vp = sum(v / (1 + tir) ** (((d - D).days) / (365.25 / 12))
-             for d, v in zip(datas, [150] * 6))
+    vp = sum(v / (1 + tir) ** (((d - D).days) / (365.25 / 12)) for d, v in zip(datas, [150] * 6))
     assert vp == pytest.approx(1000, abs=1e-6)
 
 
@@ -96,8 +95,9 @@ def test_tir_confere_definicao_vp_igual_cota():
     datas = [date(2027, m, 15) for m in range(1, 11)]
     valores = [100] * 10
     tir = tir_mensal(datas[0], 920, datas, valores)
-    vp = sum(v / (1 + tir) ** (((d - datas[0]).days) / (365.25 / 12))
-             for d, v in zip(datas, valores))
+    vp = sum(
+        v / (1 + tir) ** (((d - datas[0]).days) / (365.25 / 12)) for d, v in zip(datas, valores)
+    )
     assert vp == pytest.approx(920, abs=1e-6)
 
 
@@ -109,7 +109,7 @@ def test_tir_fora_do_intervalo_de_busca():
 
 
 def test_anualizar_negativa_e_grande():
-    assert anualizar(-0.01) == pytest.approx(0.99 ** 12 - 1)
+    assert anualizar(-0.01) == pytest.approx(0.99**12 - 1)
     assert anualizar(1.0) == 4095.0
 
 
@@ -137,9 +137,15 @@ def test_simular_campos_e_arredondamento():
 
 # --------------------------------------------------------------- validate
 
-FONTE = {"fonte_id": "abc-def", "titulo": "t", "editor": "e",
-         "url": "https://exemplo.gov.br/x", "data_publicacao": "2026-01-01",
-         "data_acesso": "2026-12-13", "tipo": "ato"}
+FONTE = {
+    "fonte_id": "abc-def",
+    "titulo": "t",
+    "editor": "e",
+    "url": "https://exemplo.gov.br/x",
+    "data_publicacao": "2026-01-01",
+    "data_acesso": "2026-12-13",
+    "tipo": "ato",
+}
 
 
 def test_fontes_vazio_rejeitado():
@@ -153,11 +159,18 @@ def test_fonte_id_fora_do_padrao(fid):
         validar_fontes([{**FONTE, "fonte_id": fid}])
 
 
-@pytest.mark.parametrize("url", [
-    "https://", "javascript:alert(1)", "data:text/html,x",
-    "https://exemplo.gov.br/a b", "https://exemplo.gov.br/<x>",
-    "//exemplo.gov.br", "",
-])
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://",
+        "javascript:alert(1)",
+        "data:text/html,x",
+        "https://exemplo.gov.br/a b",
+        "https://exemplo.gov.br/<x>",
+        "//exemplo.gov.br",
+        "",
+    ],
+)
 def test_fonte_url_invalida(url):
     with pytest.raises(ErroValidacao):
         validar_fontes([{**FONTE, "url": url}])
@@ -169,11 +182,19 @@ def test_fonte_data_invalida(campo):
         validar_fontes([{**FONTE, campo: "2026-02-30"}])
 
 
-ESTADO = {"uf": "SP", "estado": "São Paulo", "aliquota_passeio_pct": "4",
-          "aliquota_obs": "", "desconto_avista_pct": "3", "desconto_obs": "",
-          "parcelas_max": "5", "parcelas_obs": "",
-          "primeiro_vencimento": "2027-01-15", "ato_oficial": "Decreto X",
-          "fonte_id": "abc-def"}
+ESTADO = {
+    "uf": "SP",
+    "estado": "São Paulo",
+    "aliquota_passeio_pct": "4",
+    "aliquota_obs": "",
+    "desconto_avista_pct": "3",
+    "desconto_obs": "",
+    "parcelas_max": "5",
+    "parcelas_obs": "",
+    "primeiro_vencimento": "2027-01-15",
+    "ato_oficial": "Decreto X",
+    "fonte_id": "abc-def",
+}
 FONTES = {"abc-def": FONTE}
 
 
@@ -183,16 +204,27 @@ def test_estado_valido_e_aliquota_vazia_ok():
     validar_estados([{**ESTADO, "aliquota_passeio_pct": ""}], FONTES)
 
 
-@pytest.mark.parametrize("mudanca", [
-    {"uf": "XX"}, {"uf": "sp"}, {"fonte_id": "desconhecida"},
-    {"desconto_avista_pct": ""}, {"desconto_avista_pct": "100"},
-    {"desconto_avista_pct": "-1"}, {"desconto_avista_pct": "nan"},
-    {"desconto_avista_pct": "inf"}, {"desconto_avista_pct": "3,5"},
-    {"aliquota_passeio_pct": "100"}, {"parcelas_max": "25"},
-    {"parcelas_max": "-1"}, {"parcelas_max": "5.5"},
-    {"parcelas_max": "cinco"}, {"primeiro_vencimento": "15/01/2027"},
-    {"ato_oficial": ""},
-])
+@pytest.mark.parametrize(
+    "mudanca",
+    [
+        {"uf": "XX"},
+        {"uf": "sp"},
+        {"fonte_id": "desconhecida"},
+        {"desconto_avista_pct": ""},
+        {"desconto_avista_pct": "100"},
+        {"desconto_avista_pct": "-1"},
+        {"desconto_avista_pct": "nan"},
+        {"desconto_avista_pct": "inf"},
+        {"desconto_avista_pct": "3,5"},
+        {"aliquota_passeio_pct": "100"},
+        {"parcelas_max": "25"},
+        {"parcelas_max": "-1"},
+        {"parcelas_max": "5.5"},
+        {"parcelas_max": "cinco"},
+        {"primeiro_vencimento": "15/01/2027"},
+        {"ato_oficial": ""},
+    ],
+)
 def test_estado_invalido_rejeitado(mudanca):
     with pytest.raises(ErroValidacao):
         validar_estados([{**ESTADO, **mudanca}], FONTES)
@@ -208,16 +240,30 @@ def test_estado_parcelas_fronteiras():
     validar_estados([{**ESTADO, "parcelas_max": "24"}], FONTES)
 
 
-CAL = {"uf": "SP", "final_placa": "1", "modalidade": "parcela",
-       "numero_parcela": "1", "data": "2027-01-10", "fonte_id": "f1"}
+CAL = {
+    "uf": "SP",
+    "final_placa": "1",
+    "modalidade": "parcela",
+    "numero_parcela": "1",
+    "data": "2027-01-10",
+    "fonte_id": "f1",
+}
 
 
-@pytest.mark.parametrize("mudanca", [
-    {"data": "2026-11-30"}, {"data": "2028-01-01"},
-    {"numero_parcela": ""}, {"numero_parcela": "a"},
-    {"uf": "RJ"}, {"fonte_id": "outra"}, {"final_placa": "10"},
-    {"final_placa": ""}, {"modalidade": "parcela "},
-])
+@pytest.mark.parametrize(
+    "mudanca",
+    [
+        {"data": "2026-11-30"},
+        {"data": "2028-01-01"},
+        {"numero_parcela": ""},
+        {"numero_parcela": "a"},
+        {"uf": "RJ"},
+        {"fonte_id": "outra"},
+        {"final_placa": "10"},
+        {"final_placa": ""},
+        {"modalidade": "parcela "},
+    ],
+)
 def test_calendario_invalido_rejeitado(mudanca):
     with pytest.raises(ErroValidacao):
         validar_calendario([{**CAL, **mudanca}], {"f1": {}}, {"SP"})
@@ -238,8 +284,14 @@ def test_calendario_final_placa_todos_e_faixa_ok():
     validar_calendario([{**CAL, "data": "2027-12-31"}], {"f1": {}}, {"SP"})
 
 
-AV = {"uf": "AC", "estado": "Acre", "status": "SEM_CALENDARIO_CONFIRMADO",
-      "motivo": "m", "fonte_consultada": "f", "data_consulta": "2026-12-13"}
+AV = {
+    "uf": "AC",
+    "estado": "Acre",
+    "status": "SEM_CALENDARIO_CONFIRMADO",
+    "motivo": "m",
+    "fonte_consultada": "f",
+    "data_consulta": "2026-12-13",
+}
 
 
 def test_a_verificar_sem_calendario_de_confirmada_conflita():
@@ -247,10 +299,15 @@ def test_a_verificar_sem_calendario_de_confirmada_conflita():
         validar_a_verificar([AV], {"AC"})
 
 
-@pytest.mark.parametrize("mudanca", [
-    {"motivo": ""}, {"fonte_consultada": ""},
-    {"data_consulta": "ontem"}, {"status": "sem_calendario_confirmado"},
-])
+@pytest.mark.parametrize(
+    "mudanca",
+    [
+        {"motivo": ""},
+        {"fonte_consultada": ""},
+        {"data_consulta": "ontem"},
+        {"status": "sem_calendario_confirmado"},
+    ],
+)
 def test_a_verificar_invalido_rejeitado(mudanca):
     with pytest.raises(ErroValidacao):
         validar_a_verificar([{**AV, **mudanca}], set())
@@ -261,21 +318,32 @@ def test_a_verificar_divergencia_de_confirmada_pode_constar():
     assert validar_a_verificar([linha], {"SP"}) == [linha]
 
 
-CEN = {"uf": "SP", "cenario": "c", "grupo_representativo": "g",
-       "data_cota_unica": "2027-01-10", "desconto_pct": "3",
-       "datas_parcelas": "2027-01-10;2027-02-10",
-       "descontos_parcelas_pct": "", "obs": ""}
+CEN = {
+    "uf": "SP",
+    "cenario": "c",
+    "grupo_representativo": "g",
+    "data_cota_unica": "2027-01-10",
+    "desconto_pct": "3",
+    "datas_parcelas": "2027-01-10;2027-02-10",
+    "descontos_parcelas_pct": "",
+    "obs": "",
+}
 
 
-@pytest.mark.parametrize("mudanca", [
-    {"uf": "RJ"}, {"desconto_pct": ""}, {"desconto_pct": "100"},
-    {"data_cota_unica": "10/01/2027"},
-    {"datas_parcelas": "2027-02-10;2027-01-10"},
-    {"datas_parcelas": ""},
-    {"descontos_parcelas_pct": "1"},
-    {"descontos_parcelas_pct": "1;200"},
-    {"descontos_parcelas_pct": "1;"},
-])
+@pytest.mark.parametrize(
+    "mudanca",
+    [
+        {"uf": "RJ"},
+        {"desconto_pct": ""},
+        {"desconto_pct": "100"},
+        {"data_cota_unica": "10/01/2027"},
+        {"datas_parcelas": "2027-02-10;2027-01-10"},
+        {"datas_parcelas": ""},
+        {"descontos_parcelas_pct": "1"},
+        {"descontos_parcelas_pct": "1;200"},
+        {"descontos_parcelas_pct": "1;"},
+    ],
+)
 def test_cenario_invalido_rejeitado(mudanca):
     with pytest.raises(ErroValidacao):
         validar_cenarios([{**CEN, **mudanca}], {"SP"})
@@ -324,8 +392,9 @@ def test_ler_csv_arquivo_acima_de_5mb(tmp_path):
         ler_csv(_csv(tmp_path, b"a\n" + b"x" * 5_000_001), ["a"])
 
 
-@pytest.mark.parametrize("valor", ["=2+5", "+2+5", "@SUM(A1)", "|calc",
-                                   "-2+5", "-abc", " =2+5", "\t@x"])
+@pytest.mark.parametrize(
+    "valor", ["=2+5", "+2+5", "@SUM(A1)", "|calc", "-2+5", "-abc", " =2+5", "\t@x"]
+)
 def test_ler_csv_formula_variantes(tmp_path, valor):
     with pytest.raises(ErroValidacao):
         ler_csv(_csv(tmp_path, f"a,b\n{valor},ok\n"), ["a", "b"])
@@ -352,30 +421,51 @@ def _metricas_hostis():
         "gerado_em": "2026-12-13<script>alert(1)</script>",
         "versao": "1.0.0",
         "agregados": {
-            "ufs_confirmadas": 1, "ufs_a_verificar": 26,
-            "desconto_maximo_pct": 15.0, "parcelas_maximo": 10,
+            "ufs_confirmadas": 1,
+            "ufs_a_verificar": 26,
+            "desconto_maximo_pct": 15.0,
+            "parcelas_maximo": 10,
             "maior_custo_efetivo_anual_pct": 100.0,
             "cenario_maior_custo": "<b>SP</b>",
         },
-        "simulacoes": [{
-            "uf": "<script>alert(1)</script>", "cenario": '"><img src=x>',
-            "desconto_pct": 3.0, "n_parcelas": 5, "cota_unica": 970.0,
-            "tir_mensal_pct": 1.0, "custo_efetivo_anual_pct": 12.0,
-            "economia_veiculo_80k": None,
-        }],
-        "estados": [{
-            "uf": "SP", "estado": "<svg onload=alert(1)>",
-            "aliquota_passeio_pct": "", "desconto_avista_pct": "3",
-            "parcelas_max": "5", "primeiro_vencimento": "2027-01-15",
-            "ato_oficial": "Decreto <b>X</b>",
-        }],
+        "simulacoes": [
+            {
+                "uf": "<script>alert(1)</script>",
+                "cenario": '"><img src=x>',
+                "desconto_pct": 3.0,
+                "n_parcelas": 5,
+                "cota_unica": 970.0,
+                "tir_mensal_pct": 1.0,
+                "custo_efetivo_anual_pct": 12.0,
+                "economia_veiculo_80k": None,
+            }
+        ],
+        "estados": [
+            {
+                "uf": "SP",
+                "estado": "<svg onload=alert(1)>",
+                "aliquota_passeio_pct": "",
+                "desconto_avista_pct": "3",
+                "parcelas_max": "5",
+                "primeiro_vencimento": "2027-01-15",
+                "ato_oficial": "Decreto <b>X</b>",
+            }
+        ],
         "fontes": [
-            {"titulo": "Fonte JS", "editor": "e",
-             "url": "javascript:alert(1)", "data_publicacao": "2026-01-01",
-             "data_acesso": "2026-12-13"},
-            {"titulo": 'Fonte "aspas"', "editor": "e",
-             "url": 'https://exemplo.gov.br/?q=" onclick="alert(1)',
-             "data_publicacao": "2026-01-01", "data_acesso": "2026-12-13"},
+            {
+                "titulo": "Fonte JS",
+                "editor": "e",
+                "url": "javascript:alert(1)",
+                "data_publicacao": "2026-01-01",
+                "data_acesso": "2026-12-13",
+            },
+            {
+                "titulo": 'Fonte "aspas"',
+                "editor": "e",
+                "url": 'https://exemplo.gov.br/?q=" onclick="alert(1)',
+                "data_publicacao": "2026-01-01",
+                "data_acesso": "2026-12-13",
+            },
         ],
     }
 
@@ -383,7 +473,8 @@ def _metricas_hostis():
 def test_render_escapa_xss_e_nao_linka_javascript(tmp_path, monkeypatch):
     (tmp_path / "data/processed").mkdir(parents=True)
     (tmp_path / "data/processed/metricas.json").write_text(
-        json.dumps(_metricas_hostis()), encoding="utf-8")
+        json.dumps(_metricas_hostis()), encoding="utf-8"
+    )
     monkeypatch.setattr(report, "RAIZ", tmp_path)
     html = report.render().read_text(encoding="utf-8")
     assert "<script" not in html

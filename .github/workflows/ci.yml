@@ -19,6 +19,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -277,7 +280,7 @@ jobs:
           node-version: 24.24.0
       - name: axe-core real + prova de escape
         run: |
-          npm ci --prefix tools-axe
+          npm ci --ignore-scripts --prefix tools-axe
           node scripts/axe-check.mjs
 
   qa-visual:
@@ -295,7 +298,7 @@ jobs:
           node-version: 24.24.0
           cache: npm
           cache-dependency-path: tools-axe/package-lock.json
-      - run: npm ci --prefix tools-axe
+      - run: npm ci --ignore-scripts --prefix tools-axe
       - name: Confirmar Chrome pré-instalado no runner
         run: |
           command -v google-chrome || command -v chromium || command -v chromium-browser || { echo "Chrome/Chromium não encontrado no runner"; exit 1; }

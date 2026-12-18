@@ -5,12 +5,21 @@
 <link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'">
 <meta name="description" content="IPVA 2027 em dados: calendários confirmados em fonte oficial, desconto à vista vs parcelamento com custo efetivo anualizado e comparação entre estados.">
 <title>IPVA 2027 em dados</title>
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="IPVA 2027 em dados">
+<meta property="og:description" content="IPVA 2027 em dados">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style data-elevacao-a11y>:focus-visible{outline:3px solid currentColor;outline-offset:2px}.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header>
 <div class="wrap">
 <p class="kicker">Análise de dados · IPVA 2027 · fontes oficiais</p>
@@ -24,7 +33,7 @@ estado sem calendário publicado fica fora da vitrine.</p>
 <a href="metodologia.html">metodologia</a> · <a href="fontes.html">fontes</a></p>
 </div>
 </header>
-<main class="wrap">
+<main id="conteudo" class="wrap">
 <section class="kpis" aria-label="Indicadores principais">
 <div class="kpi"><div class="n" id="kpi-confirmadas">—</div><div class="l">UFs com calendário confirmado</div></div>
 <div class="kpi"><div class="n" id="kpi-averificar">—</div><div class="l">UFs aguardando publicação oficial</div></div>

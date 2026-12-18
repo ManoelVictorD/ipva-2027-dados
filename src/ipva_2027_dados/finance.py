@@ -7,6 +7,7 @@ anualizada supera o rendimento do dinheiro parado, pagar à vista vence.
 
 Datas entram pelo número real de dias (mês médio de 30,4375 dias).
 """
+
 from __future__ import annotations
 
 import math
@@ -47,8 +48,9 @@ def _vp(taxa_mensal: float, fluxos: list[tuple[int, float]]) -> float:
     return sum(v / (1 + taxa_mensal) ** (dias / DIAS_MES) for dias, v in fluxos)
 
 
-def tir_mensal(data_cota: date, valor_cota: float,
-               datas: list[date], valores: list[float]) -> float:
+def tir_mensal(
+    data_cota: date, valor_cota: float, datas: list[date], valores: list[float]
+) -> float:
     """Taxa mensal que iguala VP(parcelas) ao valor da cota única."""
     if len(datas) != len(valores) or not datas:
         raise ValueError("fluxos vazios ou desencontrados")
@@ -85,11 +87,15 @@ def anualizar(taxa_mensal: float) -> float:
     return (1 + taxa_mensal) ** 12 - 1
 
 
-def simular(imposto: float, desconto_pct: float, data_cota: date,
-            datas_parcelas: list[date], descontos_parcelas_pct=None) -> dict:
+def simular(
+    imposto: float,
+    desconto_pct: float,
+    data_cota: date,
+    datas_parcelas: list[date],
+    descontos_parcelas_pct=None,
+) -> dict:
     cota = valor_cota_unica(imposto, desconto_pct)
-    valores = parcelas_iguais(imposto, len(datas_parcelas),
-                              descontos_parcelas_pct)
+    valores = parcelas_iguais(imposto, len(datas_parcelas), descontos_parcelas_pct)
     tir = tir_mensal(data_cota, cota, datas_parcelas, valores)
     return {
         "imposto_bruto": round(imposto, 2),

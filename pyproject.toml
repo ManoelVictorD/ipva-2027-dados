@@ -43,3 +43,11 @@ show_missing = true
 source_paths = ["src/ipva_2027_dados/finance.py"]
 pytest_add_cli_args_test_selection = ["tests/test_finance.py"]
 
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E","F","I","UP","B"]
+ignore = ["E501"]
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E402"]

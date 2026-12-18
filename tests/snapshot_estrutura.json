@@ -1,19 +1,20 @@
 {
- "ids": [
-  "versao",
-  "gerado",
-  "kpi-confirmadas",
-  "kpi-averificar",
-  "kpi-desconto",
-  "kpi-parcelas",
-  "grafico-custo",
-  "estado-erro",
-  "filtro-uf",
-  "valor-veiculo",
-  "tabela-simulacao",
-  "tabela-estados",
-  "cal-uf",
-  "tabela-calendario",
-  "tabela-averificar"
- ]
+  "ids": [
+    "versao",
+    "gerado",
+    "conteudo",
+    "kpi-confirmadas",
+    "kpi-averificar",
+    "kpi-desconto",
+    "kpi-parcelas",
+    "grafico-custo",
+    "estado-erro",
+    "filtro-uf",
+    "valor-veiculo",
+    "tabela-simulacao",
+    "tabela-estados",
+    "cal-uf",
+    "tabela-calendario",
+    "tabela-averificar"
+  ]
 }

@@ -23,6 +23,7 @@ def test_app_js_sem_console_e_com_frame_buster():
 def test_relatorio_sem_script():
     from ipva_2027_dados.build import build
     from ipva_2027_dados.report import render
+
     build()
     html = render().read_text("utf-8")
     assert "<script" not in html
