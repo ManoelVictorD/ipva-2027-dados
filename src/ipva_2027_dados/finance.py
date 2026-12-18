@@ -58,7 +58,7 @@ def tir_mensal(
         raise ValueError("valor da cota deve ser positivo e finito")
     if any(not math.isfinite(v) or v < 0 for v in valores):
         raise ValueError("valores de parcela inválidos")
-    fluxos = [((d - data_cota).days, v) for d, v in zip(datas, valores)]
+    fluxos = [((d - data_cota).days, v) for d, v in zip(datas, valores, strict=False)]
     if any(dias < 0 for dias, _ in fluxos):
         raise ValueError("parcela antes da cota única")
     total = sum(v for _, v in fluxos)

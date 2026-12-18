@@ -92,9 +92,9 @@ def _cross_check_duckdb_polars(dados: dict, simulacoes: list[dict]) -> dict:
         "ufs_confirmadas": len(estados),
         "ufs_a_verificar": len(
             {
-                l["uf"]
-                for l in dados["a_verificar.csv"]
-                if l["status"].startswith(("SEM_", "PARCIAL"))
+                linha["uf"]
+                for linha in dados["a_verificar.csv"]
+                if linha["status"].startswith(("SEM_", "PARCIAL"))
             }
         ),
         "linhas_calendario": len(cal),

@@ -69,7 +69,7 @@ def ler_csv(caminho: Path, colunas: list[str]) -> list[dict]:
             raise ErroValidacao(f"{caminho.name}: linhas demais")
         if None in linha:  # colunas a mais que o cabeçalho (restkey)
             raise ErroValidacao(f"{caminho.name}:{i}: colunas excedentes")
-        for chave, valor in linha.items():
+        for _chave, valor in linha.items():
             if not isinstance(valor, str) or len(valor) > MAX_CAMPO:
                 raise ErroValidacao(f"{caminho.name}:{i}: campo inválido")
             # Neutraliza injeção de fórmula em planilha. A checagem roda
@@ -221,7 +221,7 @@ def validar_cenarios(linhas: list[dict], ufs_confirmadas: set) -> list[dict]:
         datas = [_data(d, linha["uf"]) for d in linha["datas_parcelas"].split(";")]
         if any(d < cota for d in datas):
             raise ErroValidacao(f"{linha['uf']}: parcela antes da cota única")
-        if any(b <= a for a, b in zip(datas, datas[1:])):
+        if any(b <= a for a, b in zip(datas, datas[1:], strict=False)):
             raise ErroValidacao(f"{linha['uf']}: datas de parcelas não crescentes")
         if linha["descontos_parcelas_pct"]:
             descontos = linha["descontos_parcelas_pct"].split(";")
@@ -271,7 +271,7 @@ def validar_tudo(raw: Path) -> dict:
     validar_a_verificar(dados["a_verificar.csv"], ufs)
     validar_cenarios(dados["simulacao_cenarios.csv"], ufs)
     sem_calendario = {
-        l["uf"] for l in dados["a_verificar.csv"] if l["status"].startswith(("SEM_", "PARCIAL"))
+        linha["uf"] for linha in dados["a_verificar.csv"] if linha["status"].startswith(("SEM_", "PARCIAL"))
     }
     if ufs & sem_calendario:
         raise ErroValidacao("UF confirmada também está sem calendário")

@@ -15,7 +15,7 @@ def test_dataset_real_valida():
 def test_todas_ufs_classificadas():
     dados = validar_tudo(RAW)
     confirmadas = {e["uf"] for e in dados["estados_confirmados.csv"]}
-    sem = {l["uf"] for l in dados["a_verificar.csv"] if l["status"].startswith(("SEM_", "PARCIAL"))}
+    sem = {linha["uf"] for linha in dados["a_verificar.csv"] if linha["status"].startswith(("SEM_", "PARCIAL"))}
     assert len(confirmadas | sem) == 27
     assert not (confirmadas & sem)
 
@@ -23,7 +23,7 @@ def test_todas_ufs_classificadas():
 def test_calendario_so_de_confirmadas():
     dados = validar_tudo(RAW)
     ufs = {e["uf"] for e in dados["estados_confirmados.csv"]}
-    assert {l["uf"] for l in dados["calendario.csv"]} <= ufs
+    assert {linha["uf"] for linha in dados["calendario.csv"]} <= ufs
 
 
 def test_fontes_https_com_datas():
