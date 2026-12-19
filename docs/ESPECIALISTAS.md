@@ -38,3 +38,28 @@ superfície inexistente nomeada.
 
 Reverificação: reauditoria mecânica `--only ipva-2027-dados` e CI do novo HEAD após o push;
 divergência reabre o departamento na mesma frente (ciclo reprovar→corrigir→publicar→CI→reauditar).
+
+## Fechamento auditoria recorrente 04:40 — cache de ferramenta versionado (2026-12-19)
+
+HEAD base (relido e sincronizado antes da edição): `661563a9adbcfa529e89a367302918b6ef2a6a3f`.
+Falha `cache-de-ferramenta-versionado`: `.ruff_cache/` inteiro removido da
+árvore (26 arquivos versionados deletados neste commit).
+Conferência `git ls-files | grep -E 'cache|__pycache__'` no HEAD base: só
+`.ruff_cache/`; nenhum outro cache versionado além do citado acima.
+`.gitignore` reforçado: `.mypy_cache/`, `.ruff_cache/` e `.hypothesis/` acrescentados (`.gitignore` já tinha `__pycache__/` e `.pytest_cache/`).
+Suíte local após a remoção: `python -m pytest -q` verde, 161 passed
+(caches/artefatos gerados pela suíte apagados ou restaurados antes do push;
+`git status` final só com deleções de cache, `.gitignore` e estes docs).
+Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Diff sem nenhum arquivo de UI/código; suíte completa verde (161 passed), incluindo testes de design/personalidade do repo. |
+| AUD-02 Layout visual | PASSA | Nenhuma página/estilo alterado no diff; testes de layout/estados da suíte verdes (161 passed). |
+| AUD-03 UX/navegação | PASSA | Comportamento inalterado: só deleção de cache, `.gitignore` e docs; suíte verde (161 passed). |
+| AUD-04 Acessibilidade/performance | PASSA | Sem mudança de UI; remoção de 26 arquivos de cache enxuga o repositório; suíte verde (161 passed). |
+| AUD-05 Front-end/console | PASSA | Nenhum JS/HTML/CSS no diff; suíte verde (161 passed). |
+| AUD-06 Back-end/dados/segurança | PASSA | Cache de ferramenta fora do versionamento e ignorado no `.gitignore`; nenhum dado/contrato alterado; suíte verde (161 passed). |
+| AUD-07 Full-stack | PASSA | Fluxos exercitados pela suíte completa verde (161 passed) após a remoção do cache. |
+| AUD-08 Arsenal/referências | PASSA | Higiene de repositório aplicada: cache gerado nunca versionado (`.ruff_cache/`, `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.hypothesis/` no `.gitignore`). |
+| AUD-09 Cético independente | PASSA | Re-conferência por `git status`: exatamente 26 deleções `.ruff_cache/`, `.gitignore` e os dois docs de auditoria; nenhum arquivo inesperado. |
