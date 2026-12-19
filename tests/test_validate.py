@@ -15,7 +15,11 @@ def test_dataset_real_valida():
 def test_todas_ufs_classificadas():
     dados = validar_tudo(RAW)
     confirmadas = {e["uf"] for e in dados["estados_confirmados.csv"]}
-    sem = {linha["uf"] for linha in dados["a_verificar.csv"] if linha["status"].startswith(("SEM_", "PARCIAL"))}
+    sem = {
+        linha["uf"]
+        for linha in dados["a_verificar.csv"]
+        if linha["status"].startswith(("SEM_", "PARCIAL"))
+    }
     assert len(confirmadas | sem) == 27
     assert not (confirmadas & sem)
 

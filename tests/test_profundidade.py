@@ -87,7 +87,10 @@ def test_tir_negativa_quando_parcelas_somam_menos_que_a_cota():
     tir = tir_mensal(D, 1000, datas, [150] * 6)  # soma 900 < 1000
     assert tir < 0
     # Confere a definição: VP(tir) == cota (mês médio de 30,4375 dias).
-    vp = sum(v / (1 + tir) ** (((d - D).days) / (365.25 / 12)) for d, v in zip(datas, [150] * 6, strict=False))
+    vp = sum(
+        v / (1 + tir) ** (((d - D).days) / (365.25 / 12))
+        for d, v in zip(datas, [150] * 6, strict=False)
+    )
     assert vp == pytest.approx(1000, abs=1e-6)
 
 
@@ -96,7 +99,8 @@ def test_tir_confere_definicao_vp_igual_cota():
     valores = [100] * 10
     tir = tir_mensal(datas[0], 920, datas, valores)
     vp = sum(
-        v / (1 + tir) ** (((d - datas[0]).days) / (365.25 / 12)) for d, v in zip(datas, valores, strict=False)
+        v / (1 + tir) ** (((d - datas[0]).days) / (365.25 / 12))
+        for d, v in zip(datas, valores, strict=False)
     )
     assert vp == pytest.approx(920, abs=1e-6)
 

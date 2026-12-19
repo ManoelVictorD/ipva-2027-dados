@@ -271,7 +271,9 @@ def validar_tudo(raw: Path) -> dict:
     validar_a_verificar(dados["a_verificar.csv"], ufs)
     validar_cenarios(dados["simulacao_cenarios.csv"], ufs)
     sem_calendario = {
-        linha["uf"] for linha in dados["a_verificar.csv"] if linha["status"].startswith(("SEM_", "PARCIAL"))
+        linha["uf"]
+        for linha in dados["a_verificar.csv"]
+        if linha["status"].startswith(("SEM_", "PARCIAL"))
     }
     if ufs & sem_calendario:
         raise ErroValidacao("UF confirmada também está sem calendário")
