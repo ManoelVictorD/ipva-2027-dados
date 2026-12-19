@@ -6,6 +6,10 @@ reproduzível com um comando, sem nenhuma data estimada.**
 
 Demo: https://manoelvictord.github.io/ipva-2027-dados/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-1440.png)
+
 ## A dor
 
 Todo dezembro, o motorista brasileiro enfrenta a mesma pergunta em 27
