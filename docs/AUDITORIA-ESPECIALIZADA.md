@@ -67,3 +67,22 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 - Causa/correcao: matriz CodeQL javascript-typescript+python no job codeql do ci.yml (category por linguagem, build-mode none, security-extended, sem autobuild); performance budget de docs conferido pelo script apos esta secao, sem afrouxar o budget.
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## Onda H1 2026-12-19: fechamento da auditoria (CI@HEAD e alerta)
+
+- Causa 1 (workflow lint-python): `ruff format --check .` reprovava
+  `tests/test_regressao_log_injection.py` (linha longa do assert).
+  Correção: arquivo formatado pelo ruff e assert quebrado em linhas
+  curtas; `ruff check .` e `ruff format --check .` verdes localmente
+  (47 arquivos formatados).
+- Causa 2 (alerta CodeQL #2 js/log-injection, aberto no HEAD
+  anterior): o `semQuebra` sozinho não foi reconhecido como
+  sanitizador e a mensagem do console da página seguia marcada em
+  `scripts/console-check.mjs`. Correção sem supressão: o valor
+  logado passa por `JSON.stringify(semQuebra(...))`, que escapa
+  qualquer quebra de linha residual antes de imprimir (estado da
+  página e mensagens do console). Regressão nomeada atualizada para
+  exigir o escape via JSON e reprovar log só com semQuebra.
+- AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
+  commit acompanhado até success e alerta #2 conferido após o run
+  do CodeQL.
