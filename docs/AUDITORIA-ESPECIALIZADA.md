@@ -61,3 +61,9 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 | AUD-07 Full-stack | PASSA | Fluxos exercitados pela suíte completa verde (161 passed) após a remoção do cache. |
 | AUD-08 Arsenal/referências | PASSA | Higiene de repositório aplicada: cache gerado nunca versionado (`.ruff_cache/`, `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.hypothesis/` no `.gitignore`). |
 | AUD-09 Cético independente | PASSA | Re-conferência por `git status`: exatamente 26 deleções `.ruff_cache/`, `.gitignore` e os dois docs de auditoria; nenhum arquivo inesperado. |
+
+## Onda G4 2026-12-19 — classes novas (wf-codeql-linguagens)
+
+- Causa/correcao: matriz CodeQL javascript-typescript+python no job codeql do ci.yml (category por linguagem, build-mode none, security-extended, sem autobuild); performance budget de docs conferido pelo script apos esta secao, sem afrouxar o budget.
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.

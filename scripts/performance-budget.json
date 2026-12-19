@@ -1,13 +1,13 @@
 {
   "budgetBytes": 169959,
-  "measuredBytes": 135967,
+  "measuredBytes": 136625,
   "roots": [
     "src",
     "docs"
   ],
   "perRootBytes": {
     "src": 25875,
-    "docs": 110092
+    "docs": 110750
   },
   "method": "soma de bytes de src/docs/web/public existentes na arvore do HEAD; budget = medido x 1,25 (ratchet A86/F65, 2026-12-16); re-medido em 2026-12-19 apos as secoes de auditoria em docs/ (medido anterior 108514, budget anterior 135643 estourado por 324 bytes)",
   "goal": "manter abaixo do budget; elevar somente com nova medicao registrada"
