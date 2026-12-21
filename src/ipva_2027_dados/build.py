@@ -121,11 +121,16 @@ def build(gerado_em: str = "2026-12-13") -> dict:
     if db_path.exists():
         db_path.unlink()
     con = duckdb.connect(str(db_path))
-    for nome in ("estados_confirmados", "calendario", "fontes", "a_verificar"):
-        con.execute(
-            f"CREATE TABLE {nome} AS SELECT * FROM read_csv_auto(?, header=true)",
-            [str(RAW / (nome + ".csv"))],
-        )
+    # Comandos literais de lista fechada (sem interpolação de nome de
+    # tabela em SQL); o caminho do CSV vai parametrizado.
+    comandos = {
+        "estados_confirmados": "CREATE TABLE estados_confirmados AS SELECT * FROM read_csv_auto(?, header=true)",
+        "calendario": "CREATE TABLE calendario AS SELECT * FROM read_csv_auto(?, header=true)",
+        "fontes": "CREATE TABLE fontes AS SELECT * FROM read_csv_auto(?, header=true)",
+        "a_verificar": "CREATE TABLE a_verificar AS SELECT * FROM read_csv_auto(?, header=true)",
+    }
+    for nome, comando in comandos.items():
+        con.execute(comando, [str(RAW / (nome + ".csv"))])
     con.close()
 
     with open(PROCESSED / "simulacao.csv", "w", newline="", encoding="utf-8") as fh:
