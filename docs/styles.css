@@ -5,3 +5,6 @@
 .skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* CLS AUD-04 2026-12-21: reserva exata do grafico (920x356) */
+#grafico-custo{min-height:calc((min(64rem,100vw) - 2.5rem)*356/920 + 8px)}

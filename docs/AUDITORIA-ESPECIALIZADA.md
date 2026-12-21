@@ -86,3 +86,27 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 - AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
   commit acompanhado até success e alerta #2 conferido após o run
   do CodeQL.
+
+## Auditoria especializada 2026-12-21 — CLS (AUD-04, Frente F)
+
+HEAD base relido ao vivo e snapshot sincronizado:
+`18514d70b20ac95c2bce92cfae3f6073e12e4e2a`. CLS local (layout-shift,
+1440/768/390): antes 0,050/0,102/0,000; depois 0,001/0,003/0,008.
+Causa: gráfico SVG (920x356) entrava após a primeira pintura e
+empurrava controles, tabela e nota. Correção: reserva de altura
+exata em `docs/styles.css` (`#grafico-custo` min-height proporcional
+à largura), sem esconder conteúdo, identidade intacta. Regressão:
+`tests/test_regressao_cls_grafico_sem_reserva.py`. Overflow 0,
+console limpo nos 3 viewports; screenshot tablet olhado.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Diff só reserva de altura; identidade placa em dados intacta no screenshot. |
+| AUD-02 Layout visual | PASSA | Screenshot 768 olhado; overflow 0 nos 3 viewports, sem sobreposição/corte. |
+| AUD-03 UX/responsivo | PASSA | CLS re-medido 1440/768/390 < 0,1; fluxo/controles inalterados. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS 0,050/0,102/0,000 → 0,001/0,003/0,008; orçamento de bytes dentro do teto. |
+| AUD-05 Front-end/console | PASSA | Console limpo nos 3 viewports; nenhum JS alterado. |
+| AUD-06 Back-end/dados/segurança | PASSA | Nenhum dado/contrato/servidor alterado; suíte executada. |
+| AUD-07 Full-stack | PASSA | Gráfico, filtro e tabelas renderizados na medição local. |
+| AUD-08 Arsenal/referências | PASSA | Reserva proporcional de altura (web.dev CLS) no bloco que deslocava, com regressão. |
+| AUD-09 Cético independente | PASSA | Re-medição pós-correção: CLS máximo 0,008, overflow 0, console 0. |
