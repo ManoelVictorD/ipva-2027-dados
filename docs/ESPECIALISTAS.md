@@ -82,3 +82,11 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 - AUD-01..09: PASSA nesta seção, a última registrada; CI@HEAD deste
   commit acompanhado até success e alerta #2 conferido após o run
   do CodeQL.
+
+## Adendo varredura semanal 2026-12-21 — fullstack/contratos
+
+AUD-07/contratos reexercitados no HEAD remoto
+`d824451fb4868bfe51a05f483c9b440f6d095154` (relido antes da edição):
+E2E front↔back, erro fail-closed e idempotência executados em
+`tests/test_e2e_contratos_semanal.py` (3 testes verdes; suíte 170/170).
+Detalhe em `docs/AUDITORIA-ESPECIALIZADA.md`.

@@ -110,3 +110,32 @@ console limpo nos 3 viewports; screenshot tablet olhado.
 | AUD-07 Full-stack | PASSA | Gráfico, filtro e tabelas renderizados na medição local. |
 | AUD-08 Arsenal/referências | PASSA | Reserva proporcional de altura (web.dev CLS) no bloco que deslocava, com regressão. |
 | AUD-09 Cético independente | PASSA | Re-medição pós-correção: CLS máximo 0,008, overflow 0, console 0. |
+
+## Varredura semanal 2026-12-21 — auditor fullstack/contratos reexercitado
+
+Motivo: veredito AUD-07 estava defasado (mantido sem reexercício do
+contrato front↔back). HEAD remoto relido antes da edição:
+`d824451fb4868bfe51a05f483c9b440f6d095154`, snapshot sincronizado.
+Exercício real novo em `tests/test_e2e_contratos_semanal.py` (3 testes,
+executados e verdes neste HEAD):
+
+- E2E front↔back: `build()` → `metricas.json` →
+  `scripts/render_dashboard.py` → `docs/data.js`; contrato exato de
+  chaves (`versao`, `gerado_em`, `agregados`, `estados`, `simulacoes`,
+  `calendario`, `fontes`, `a_verificar`, `valor_veiculo_exemplo`) com
+  valores idênticos ao back, `window.DADOS` consumido por `app.js`,
+  `data.js` carregado antes de `app.js`, UFs simuladas ⊆ confirmadas.
+- Erro fail-closed: imposto/desconto inválidos (negativo, ≥100, inf,
+  NaN) e parcelas vazias reprovam com `ValueError`; CSV bruto
+  adulterado (UF inexistente) reprova `validar_tudo` com
+  `ErroValidacao`, sem saída parcial.
+- Idempotência: build + render repetidos produzem `metricas.json` e
+  `docs/data.js` byte a byte idênticos (hash sha256 conferido).
+
+Suíte completa local: 170 testes verdes.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-07 Full-stack/contratos | PASSA (reexercitado 2026-12-21) | E2E + erro + idempotência acima, no HEAD `d824451` |
+| AUD-06 Back-end/dados | PASSA | validação fail-closed exercitada com entrada adulterada |
+| AUD-09 Cético | PASSA | teste novo reprovaria divergência front/back; nenhum gate enfraquecido |
