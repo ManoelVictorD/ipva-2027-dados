@@ -18,7 +18,9 @@ from pathlib import Path
 import pytest
 
 RAIZ = Path(__file__).resolve().parent.parent
-INVENTARIO_API = ["FETCH http://127.0.0.1::param/json/list", "PATH /"]
+# Console-check usa CDP por pipe (sem rede): o fetch ao /json/list saiu do codigo,
+# entao o inventario nao lista mais esse endpoint (gate segue igualdade exata).
+INVENTARIO_API = ["PATH /"]
 CONTRATO_DADOS = {
     "data/processed/metricas.json": {
         "bytes_min": 32719,
