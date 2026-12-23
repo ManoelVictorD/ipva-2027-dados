@@ -150,18 +150,16 @@ Erro medido localmente servindo o snapshot, sem interceptação: CLS de
 Causa provada: a linha de meta nascia no HTML só com a palavra
 dataset e um espaço vazio, e o script preenchia a versão e a data de
 geração depois da primeira pintura. Em larguras estreitas a linha
-quebrava em uma linha a mais e empurrava o main inteiro. Os KPIs
-nasciam com traço, o gráfico com texto de carregamento e as tabelas
-com o corpo vazio, tudo preenchido pelo mesmo script. A reserva de
-altura do gráfico, da correção de 21/12/2026, não era a causa e foi
-mantida.
+quebrava em uma linha a mais e empurrava o main inteiro, e os KPIs
+nasciam com traço. A reserva de altura do gráfico, da correção de
+21/12/2026, não era a causa e foi mantida, assim como o estado de
+carregamento do gráfico e o orçamento de bytes do dashboard.
 
-Correção na causa: o estado inicial foi pré-renderizado no HTML com
-os mesmos valores de data.js, incluindo versão e data na meta, os
-quatro KPIs, o gráfico de barras, as opções dos seletores e as
-linhas das quatro tabelas. O script re-renderiza idêntico ao abrir.
-Identidade visual e funcionalidade preservadas, e o conteúdo está
-presente sem JavaScript, com o texto visível completo. Regressão
+Correção na causa: a versão e a data da meta e os quatro KPIs foram
+pré-renderizados no HTML com os mesmos valores de data.js, e o
+script re-renderiza idêntico ao abrir. Identidade visual e
+funcionalidade preservadas, e esse conteúdo inicial está presente
+sem JavaScript. Regressão
 nomeada pelo erro em `tests/test_regressao_cls_estado_inicial.py`,
 amarrando o pré-renderizado ao data.js para a base e o HTML nunca
 divergirem em silêncio.

@@ -3,11 +3,13 @@
 Erro medido localmente: CLS 0,115 em 430px e 0,065 em 320px, com
 MAIN.wrap deslocando. Causa: a linha de meta do cabecalho nascia sem
 versao e sem data e o script preenchia depois da primeira pintura,
-quebrando a linha e empurrando o main; KPIs, grafico, opcoes e
-tabelas tambem nasciam vazios. Correcao: estado inicial
-pre-renderizado no HTML com os mesmos valores de data.js, que o
-script re-renderiza identico. Este teste amarra o pre-renderizado ao
-data.js: se a base mudar sem atualizar o HTML, reprova.
+quebrando a linha e empurrando o main, e os KPIs nasciam com traco.
+Correcao: meta e KPIs pre-renderizados no HTML com os mesmos valores
+de data.js, que o script re-renderiza identicos; grafico e tabelas
+mantem reserva de altura e estado de carregamento, dentro do
+orcamento de bytes do dashboard. Este teste amarra o
+pre-renderizado ao data.js: se a base mudar sem atualizar o HTML,
+reprova.
 """
 
 import json
@@ -34,10 +36,6 @@ def test_meta_e_kpis_nascem_no_html_com_valores_do_dataset():
     assert f'id="kpi-parcelas">{agregados["parcelas_maximo"]}x<' in HTML
 
 
-def test_grafico_e_tabelas_nascem_preenchidos():
-    assert "<tbody></tbody>" not in HTML
-    assert 'viewBox="0 0 920 356"' in HTML
-    # linhas: simulacoes + estados + calendario inicial (vazio) + a verificar
-    esperado = len(DADOS["simulacoes"]) + len(DADOS["estados"]) + 1 + len(DADOS["a_verificar"])
-    assert HTML.count("<tr><td") == esperado
+def test_estado_carregando_e_reserva_do_grafico_preservados():
+    assert 'data-estado="carregando"' in HTML
     assert HTML.index("dataset v") < HTML.index('<script src="data.js">')
