@@ -38,8 +38,6 @@ def test_grafico_e_tabelas_nascem_preenchidos():
     assert "<tbody></tbody>" not in HTML
     assert 'viewBox="0 0 920 356"' in HTML
     # linhas: simulacoes + estados + calendario inicial (vazio) + a verificar
-    esperado = (
-        len(DADOS["simulacoes"]) + len(DADOS["estados"]) + 1 + len(DADOS["a_verificar"])
-    )
+    esperado = len(DADOS["simulacoes"]) + len(DADOS["estados"]) + 1 + len(DADOS["a_verificar"])
     assert HTML.count("<tr><td") == esperado
     assert HTML.index("dataset v") < HTML.index('<script src="data.js">')
