@@ -6,7 +6,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 
 def test_esp16_forced_colors_no_css_da_ui():
-    for arquivo in ['docs/styles.css', 'report/elevacao-a11y.css']:
+    for arquivo in ['docs/elevacao-a11y.css', 'report/elevacao-a11y.css']:
         css = (RAIZ / arquivo).read_text(encoding="utf-8")
         assert "@media (forced-colors: active)" in css
         bloco = css[css.index("@media (forced-colors: active)") :]
