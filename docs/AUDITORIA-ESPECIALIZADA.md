@@ -139,3 +139,43 @@ Suíte completa local: 170 testes verdes.
 | AUD-07 Full-stack/contratos | PASSA (reexercitado 2026-12-21) | E2E + erro + idempotência acima, no HEAD `d824451` |
 | AUD-06 Back-end/dados | PASSA | validação fail-closed exercitada com entrada adulterada |
 | AUD-09 Cético | PASSA | teste novo reprovaria divergência front/back; nenhum gate enfraquecido |
+
+## Auditoria especializada de 2026-12-23 (AUD-04, CLS do estado inicial)
+
+Erro medido localmente servindo o snapshot, sem interceptação: CLS de
+0,115 em 430 px e 0,065 em 320 px, acima ou perto do orçamento de
+0,1, com o main deslocando. Nas demais larguras o CLS ia de 0,000 a
+0,008, sempre a partir da linha de meta do cabeçalho.
+
+Causa provada: a linha de meta nascia no HTML só com a palavra
+dataset e um espaço vazio, e o script preenchia a versão e a data de
+geração depois da primeira pintura. Em larguras estreitas a linha
+quebrava em uma linha a mais e empurrava o main inteiro. Os KPIs
+nasciam com traço, o gráfico com texto de carregamento e as tabelas
+com o corpo vazio, tudo preenchido pelo mesmo script. A reserva de
+altura do gráfico, da correção de 21/12/2026, não era a causa e foi
+mantida.
+
+Correção na causa: o estado inicial foi pré-renderizado no HTML com
+os mesmos valores de data.js, incluindo versão e data na meta, os
+quatro KPIs, o gráfico de barras, as opções dos seletores e as
+linhas das quatro tabelas. O script re-renderiza idêntico ao abrir.
+Identidade visual e funcionalidade preservadas, e o conteúdo está
+presente sem JavaScript, com o texto visível completo. Regressão
+nomeada pelo erro em `tests/test_regressao_cls_estado_inicial.py`,
+amarrando o pré-renderizado ao data.js para a base e o HTML nunca
+divergirem em silêncio.
+
+Re-verificação local servindo a pasta da interface, nas dez larguras
+da matriz (320, 390, 430, 768, 1024, 1280, 1440 e 1920 px, celular em
+paisagem 844x390 e tablet em paisagem 1024x768): CLS de 0,000 em
+todas, antes 0,115 em 430 px e 0,065 em 320 px. Overflow horizontal
+zero em todas, axe sem violações critical ou serious em 390, 768 e
+1440 px e console sem erro.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-04 Acessibilidade e performance visual | PASSA | CLS local de 0,115 para 0,000 em 430 px e 0,000 nas dez larguras; axe sem critical ou serious em 390, 768 e 1440 px. |
+| AUD-02 Layout visual | PASSA | Overflow horizontal zero nas dez larguras; composição e identidade inalteradas. |
+| AUD-05 Front-end e console | PASSA | Console sem erro na re-verificação; regressão `tests/test_regressao_cls_estado_inicial.py`. |
+| AUD-09 Cético independente | PASSA | Remedição após a correção nas dez larguras, incluindo as que falhavam, com CLS de 0,000. |
