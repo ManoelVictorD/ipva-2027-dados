@@ -17,3 +17,91 @@ ponta a ponta por um usuário novo seguindo o "Como usar".
   (ver PRIVACY.md quando aplicável).
 - Acessível por teclado, com foco visível e movimento reduzido.
 - Regressão coberta por teste automatizado no CI.
+
+## ESP-01 Produto: feature toggles com ciclo de vida (2026-12-25)
+
+Nenhum toggle de experimento ativo hoje, sem hipótese de experimento ligada e sem métrica de guarda coletada. Todo toggle novo nasce registrado com tipo (release, experimento, operação com kill switch ou permissão), dono, prazo de remoção e teste nos dois estados antes de ligar. Experimento só liga com hipótese e métrica de guarda escritas antes. Fonte: Hodgson e Fowler, Feature Toggles, martinfowler.com.
+
+Toggle candidato nomeado: exibição de UF recém confirmada, tipo release, dono mantenedor, remoção após a UF entrar na vitrine com fonte conferida, teste nos dois estados (UF visível e UF ainda na lista a verificar). Kill switch de operação: retirar a UF da vitrine na mesma passada se o ato for retificado.
+
+## ESP-01 Produto: árvore de oportunidade e solução (OST)
+
+North Star (definição registrada, sem telemetria afirmada): consultas de calendário confirmado por UF com custo efetivo anualizado entendido, definição registrada sem telemetria coletada hoje e medição apenas local quando houver.
+
+Oportunidades a partir da dor real:
+- calendários copiados misturam ato oficial, projeção do ano anterior e chute sem dizer qual é qual
+- desconto percentual sozinho não compara à vista contra parcelado entre estados
+- UF sem ato oficial localizado some da tabela ou ganha data projetada sem aviso
+- fonte e data de conferência ficam longe do número que decide o pagamento
+
+Soluções comparadas:
+
+| Solução | Decisão | Motivo |
+|---|---|---|
+| base versionada só com UF confirmada em ato oficial, UF sem ato fora da vitrine e custo efetivo anualizado | adotada | separa confirmado de projeção e torna a decisão comparável |
+| tabela única com as 27 UFs projetando o padrão do ano anterior | descartada | publicaria data estimada como se fosse calendário |
+| raspagem automática dos sites das secretarias estaduais | descartada por enquanto | sem fonte estável por UF, prometeria frescor que não confirma |
+| calculadora genérica de desconto percentual | descartada | esconde a taxa implícita de parcelar |
+
+Hipótese: mostrar custo efetivo anualizado ao lado do desconto faz o motorista comparar estados sem converter de cabeça. Teste de suposição: pessoa compara duas UFs confirmadas e explica qual parcelamento custa mais; limiar hipotético de acertar a ordem sem ajuda. Sem amostra coletada.
+
+## ESP-01 Produto: Kano (hipótese, sem amostra)
+
+Classificação hipotética de produto, sem questionário aplicado, sem par funcional e disfuncional coletado e sem coeficiente inventado. Regra de decisão: funcionalidade da classe obrigatória incompleta reprova o lançamento; item das classes indiferente e reversa só permanece ou é recusado com a justificativa registrada na tabela. Fonte: Kano, Seraku, Takahashi e Tsuji, Attractive Quality and Must-Be Quality, 1984.
+
+| Funcionalidade | Classe Kano | Justificativa |
+|---|---|---|
+| UF sem ato oficial fora da vitrine, nunca com data projetada | obrigatória | projeção não pode virar calendário |
+| fonte oficial e data de conferência por UF | obrigatória | número sem proveniência não decide pagamento |
+| custo efetivo anualizado do parcelamento por UF | desempenho | comparação mais completa gera decisão melhor |
+| calendário por final de placa nas UFs confirmadas | desempenho | quanto mais UF confirmada, maior o alcance útil |
+| comparação entre estados na mesma tela | atrativa | responde onde parcelar custa menos sem planilha |
+| reprodução da base com um comando | atrativa | quem audita refaz a coleta sem depender do autor |
+| exportação da tabela em CSV | indiferente | útil para guardar, não decide uso; mantida por custo baixo |
+| gráfico de alíquota por UF | indiferente | enfeita a leitura sem mudar a decisão; justificado como apoio |
+| data estimada para UF sem ato oficial | reversa | criaria vencimento falso; recusada |
+| ranking de estado mais barato sem custo efetivo | reversa | compararia desconto bruto e induziria erro; recusado |
+
+## ESP-01 Produto: CD3 (custo de atraso dividido pela duração)
+
+Custo de atraso por semana em ordem de grandeza declarada como estimativa de produto (unidade relativa de 1 a 10), sem dado financeiro medido. Duração até resultado utilizável em semanas. Fila ordenada da maior para a menor razão, com recálculo quando escopo ou prazo mudar. Fonte: Donald G. Reinertsen, The Principles of Product Development Flow, 2009.
+
+| Item candidato | Custo de atraso por semana (estimativa) | Duração até utilizável (semanas) | CD3 |
+|---|---:|---:|---:|
+| revisão da base a cada novo ato oficial publicado | 10 | 1 | 10,00 |
+| aviso de frescor vencido quando a conferência envelhecer | 9 | 1 | 9,00 |
+| página por UF com fonte, ato e calendário juntos | 8 | 2 | 4,00 |
+| comparativo de custo efetivo entre UFs confirmadas | 6 | 2 | 3,00 |
+| histórico de mudanças da base entre coletas | 5 | 2 | 2,50 |
+
+## ESP-01 Produto: pré-mortem
+
+Premissa: daqui a um ano o produto fracassou de forma espetacular e pública. Causas plausíveis específicas, escritas antes da discussão, agrupadas e convertidas em mitigação, sinal de alerta precoce ou decisão registrada com dono. Fonte: Gary Klein, Performing a Project Premortem, Harvard Business Review, setembro de 2007.
+
+- Causa: motorista paga na data de UF que ainda não publicou ato, achando que a ausência era confirmação. Resposta: mitigação: UF fora da vitrine nomeada como sem calendário oficial localizado; dono: mantenedor.
+- Causa: secretaria retifica o calendário e a base fica velha em janeiro. Resposta: sinal precoce: data de conferência visível por UF; decisão: revisar a base a cada ato novo; dono: mantenedor.
+- Causa: custo efetivo é lido como juros cobrados pelo estado. Resposta: mitigação: rótulo de taxa implícita de abrir mão do desconto junto ao valor; dono: mantenedor.
+- Causa: captura de tela circula sem fonte e vira verdade em grupo de mensagens. Resposta: mitigação: fonte e data junto aos valores, não só no rodapé; dono: mantenedor.
+- Causa: alíquota de passeio é aplicada a moto ou caminhão pelo leitor. Resposta: mitigação: categoria declarada no cabeçalho da tabela; dono: mantenedor.
+
+## ESP-01 Produto: mapeamento de suposições
+
+Cada crença classificada em desejabilidade, viabilidade ou factibilidade e posicionada por importância e por evidência observável. Opinião sem observação conta como ausência de evidência. O quadrante importante e sem evidência é testado primeiro, e a decisão de perseverar, pivotar ou encerrar fica registrada com o resultado do teste quando ele rodar. Fonte: David J. Bland e Alexander Osterwalder, Testing Business Ideas, Strategyzer.
+
+| Suposição | Tipo | Importância | Evidência observável | Teste | Decisão registrada |
+|---|---|---|---|---|---|
+| motorista quer comparar estados antes de decidir à vista ou parcelado | desejabilidade | alta | sem evidência observável | teste do quadrante importante sem evidência: comparar duas UFs e explicar a ordem do custo | perseverar se explicar sem ajuda; pivotar o rótulo se confundir |
+| atos oficiais das UFs restantes serão localizáveis antes do vencimento | factibilidade | alta | parcial, 9 UFs confirmadas na foto de 13/12/2026 | revisar a lista a verificar a cada semana de dezembro | perseverar mantendo UF sem ato fora da vitrine |
+| base gratuita e reproduzível sustenta manutenção sem receita | viabilidade | média | sem evidência observável | medir esforço de cada atualização de base | perseverar enquanto a atualização couber em uma passada |
+| custo efetivo anualizado é entendido sem formação financeira | desejabilidade | alta | sem evidência observável | teste de explicação com caso real de duas UFs | pivotar para exemplo em reais se a taxa confundir |
+
+## ESP-01 Produto: mapa de impacto
+
+Objetivo mensurável: nenhuma UF exibida sem ato oficial e toda comparação à vista contra parcelado com custo efetivo e fonte visíveis, conferido na base versionada a cada coleta. Sem entrega órfã de objetivo, ator e impacto. Replanejamento registrado quando o impacto for atingido ou a entrega não mover o comportamento. Fonte: Gojko Adzic, Impact Mapping, gojko.net.
+
+| Ator | Impacto (mudança de comportamento observável) | Entregável | Suposição testável |
+|---|---|---|---|
+| motorista | decide à vista ou parcelado pelo custo efetivo, não pelo desconto bruto | tabela por UF com custo efetivo anualizado | suposição testável: ele ordena dois parcelamentos pelo custo sem ajuda |
+| mantenedor | atualiza a base só com ato oficial localizado | lista a verificar separada da vitrine | suposição testável: nenhuma data projetada entra na vitrine |
+| quem audita | reproduz a coleta e confere fonte e data por UF | comando de reprodução e fonte por linha | suposição testável: a reprodução gera a mesma base |
+| secretaria estadual | publica ato que entra na base na coleta seguinte | revisão da base a cada ato novo | suposição testável: ato novo aparece com data de conferência atualizada |
