@@ -148,7 +148,7 @@
       "data_consulta": "2026-12-13",
       "estado": "Distrito Federal",
       "fonte_consultada": "Contábeis vs Diário E-Leilões",
-      "motivo": "Fontes secundárias divergem em datas intermediárias (ex.: 4ª parcela dos finais 5-6 em 22/05 ou 24/05/2027); adotada a tabela do Diário E-Leilões/Sem Parar que cita o art. 2º da Portaria 832/2026 — conferir no DODF",
+      "motivo": "Fontes secundárias divergem em datas intermediárias (ex.: 4ª parcela dos finais 5-6 em 22/05 ou 24/05/2027); adotada a tabela do Diário E-Leilões/Sem Parar que cita o art. 2º da Portaria 832/2026: conferir no DODF",
       "status": "DIVERGENCIA_DATAS_INTERMEDIARIAS",
       "uf": "DF"
     },
@@ -1988,7 +1988,7 @@
       "uf": "PR"
     },
     {
-      "aliquota_obs": "Faixa de 3.0% a 3.75% conforme potência/categoria — sem alíquota única de passeio confirmada na fonte oficial consultada",
+      "aliquota_obs": "Faixa de 3.0% a 3.75% conforme potência/categoria: sem alíquota única de passeio confirmada na fonte oficial consultada",
       "aliquota_passeio_pct": "",
       "ato_oficial": "Instrução Normativa nº 1.652/2026 (DOE-GO 01/12/2026)",
       "desconto_avista_pct": "8.0",
@@ -2016,13 +2016,13 @@
     {
       "aliquota_obs": "Automóveis de passeio (2% motos; 1% caminhões e ônibus)",
       "aliquota_passeio_pct": "3.0",
-      "ato_oficial": "Calendário da Receita Estadual RS (consulta e arrecadação desde 14–16/12/2026)",
+      "ato_oficial": "Calendário da Receita Estadual RS (consulta e arrecadação desde 14 a 16/12/2026)",
       "desconto_avista_pct": "3.0",
-      "desconto_obs": "Antecipação: 3% até 29/01; 2% até 26/02; 1% até 31/03 — sem contar Bom Motorista (até 15%) e Bom Cidadão (até 5%)",
+      "desconto_obs": "Antecipação: 3% até 29/01; 2% até 26/02; 1% até 31/03; sem contar Bom Motorista (até 15%) e Bom Cidadão (até 5%)",
       "estado": "Rio Grande do Sul",
       "fonte_id": "rs-receita-calendario",
       "parcelas_max": "6",
-      "parcelas_obs": "Seis parcelas jan–jun (adesão até 29/01/2027); descontos de antecipação também nas 3 primeiras parcelas",
+      "parcelas_obs": "Seis parcelas jan a jun (adesão até 29/01/2027); descontos de antecipação também nas 3 primeiras parcelas",
       "primeiro_vencimento": "2027-01-29",
       "uf": "RS"
     },
@@ -2074,7 +2074,7 @@
       "estado": "Sergipe",
       "fonte_id": "se-governo-2027",
       "parcelas_max": "0",
-      "parcelas_obs": "Sem parcelamento estadual sem juros divulgado; sem desconto vence por final de placa (abr–nov); cartão em até 10x com acréscimo da operadora",
+      "parcelas_obs": "Sem parcelamento estadual sem juros divulgado; sem desconto vence por final de placa (abr a nov); cartão em até 10x com acréscimo da operadora",
       "primeiro_vencimento": "2027-03-31",
       "uf": "SE"
     }
@@ -2086,7 +2086,7 @@
       "editor": "Secretaria da Fazenda e Planejamento de SP (legislação oficial)",
       "fonte_id": "sp-decreto-70960",
       "tipo": "ato oficial",
-      "titulo": "Decreto nº 70.960 de 6 de novembro de 2026 — calendário IPVA 2027 SP",
+      "titulo": "Decreto nº 70.960 de 6 de novembro de 2026: calendário IPVA 2027 SP",
       "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Decreto-70960-de-2026.aspx"
     },
     {
@@ -2095,7 +2095,7 @@
       "editor": "Secretaria da Fazenda e Planejamento de SP (legislação oficial)",
       "fonte_id": "sp-lei-17473",
       "tipo": "lei",
-      "titulo": "Lei nº 17.473 de 16 de dezembro de 2021 — alíquota de 4% (art. 9º da Lei 13.296/2008)",
+      "titulo": "Lei nº 17.473 de 16 de dezembro de 2021: alíquota de 4% (art. 9º da Lei 13.296/2008)",
       "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Lei-17473-de-2021.aspx"
     },
     {
@@ -2131,7 +2131,7 @@
       "editor": "Receita Estadual do Rio Grande do Sul",
       "fonte_id": "rs-receita-calendario",
       "tipo": "portal oficial",
-      "titulo": "Pague o IPVA 2027 e garanta bons descontos — calendário",
+      "titulo": "Pague o IPVA 2027 e garanta bons descontos: calendário",
       "url": "https://atendimento.receita.rs.gov.br/ipva-seu-calendario"
     },
     {
@@ -2140,7 +2140,7 @@
       "editor": "Receita Estadual do Rio Grande do Sul",
       "fonte_id": "rs-receita-economize",
       "tipo": "portal oficial",
-      "titulo": "Economize no IPVA — Bom Motorista e Bom Cidadão 2027",
+      "titulo": "Economize no IPVA: Bom Motorista e Bom Cidadão 2027",
       "url": "https://atendimento.receita.rs.gov.br/ipva-economize-no-ipva"
     },
     {
@@ -2167,7 +2167,7 @@
       "editor": "Governo de Mato Grosso do Sul (legislação oficial)",
       "fonte_id": "ms-decreto-16815",
       "tipo": "ato oficial",
-      "titulo": "Decreto nº 16.815 de 1º de dezembro de 2026 — Tabela IPVA MS 2027 e prazos",
+      "titulo": "Decreto nº 16.815 de 1º de dezembro de 2026: Tabela IPVA MS 2027 e prazos",
       "url": "https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/fd8600de8a55c7fc04256b210079ce25/a2ae66253cfb3ec304258ec1004331d9?OpenDocument"
     },
     {

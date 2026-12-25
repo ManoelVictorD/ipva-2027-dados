@@ -12,7 +12,7 @@ if (!D || !D.agregados) {
   var erroEl = document.getElementById("estado-erro");
   if (erroEl) {
     erroEl.hidden = false;
-    erroEl.textContent = "Erro: os dados do IPVA 2027 não carregaram. Nenhum calendário é afirmado sem a base oficial — recarregue a página para tentar de novo.";
+    erroEl.textContent = "Erro: os dados do IPVA 2027 não carregaram. Nenhum calendário é afirmado sem a base oficial, recarregue a página para tentar de novo.";
   }
   var carregandoEl = document.querySelector("[data-estado='carregando']");
   if (carregandoEl) carregandoEl.remove();
@@ -25,7 +25,7 @@ function esc(valor) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function brl(valor) {
-  if (valor == null) return "—";
+  if (valor == null) return "-";
   return Number(valor).toLocaleString("pt-BR",
     { style: "currency", currency: "BRL" });
 }
@@ -145,7 +145,7 @@ function renderCalendario() {
   if (!linhasCal.length) {
     el("tabela-calendario").querySelector("tbody").innerHTML =
       '<tr><td colspan="4" data-estado="vazio">Nenhum calendário confirmado para ' + esc(uf) +
-      ' ainda — sem data estimada. Escolha outra UF ou volte quando o ato oficial sair.</td></tr>';
+      ' ainda, sem data estimada. Escolha outra UF ou volte quando o ato oficial sair.</td></tr>';
     return;
   }
   el("tabela-calendario").querySelector("tbody").innerHTML =
@@ -153,7 +153,7 @@ function renderCalendario() {
       .map(function (c) {
         return "<tr><td>" + esc(c.final_placa) + "</td><td>" +
           esc(c.modalidade.replace(/_/g, " ")) + "</td><td>" +
-          esc(c.numero_parcela || "—") + "</td><td>" +
+          esc(c.numero_parcela || "-") + "</td><td>" +
           esc(dataBr(c.data)) + "</td></tr>";
       }).join("");
 }

@@ -15,7 +15,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 def _brl(v) -> str:
     if v is None:
-        return "—"
+        return "-"
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
@@ -54,7 +54,7 @@ def render() -> Path:
         if f["url"].startswith("https://"):
             titulo = f'<a href="{html.escape(f["url"], quote=True)}">{titulo}</a>'
         return (
-            f"<li>{titulo} — {html.escape(f['editor'])}, "
+            f"<li>{titulo}, {html.escape(f['editor'])}, "
             f"publicado em {html.escape(f['data_publicacao'])}, "
             f"acessado em {html.escape(f['data_acesso'])}</li>"
         )
@@ -66,7 +66,7 @@ def render() -> Path:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>IPVA 2027 em dados — relatório</title>
+<title>IPVA 2027 em dados: relatório</title>
 <style>
 body{{font-family:Georgia,serif;background:#fff;color:#111;margin:0}}
 header{{background:#111;color:#fff;padding:2.5rem 1.25rem}}
@@ -83,7 +83,7 @@ td{{border-bottom:1px solid #ddd;padding:.45rem .5rem}}
 </head>
 <body>
 <header><h1>IPVA <span>2027</span> em dados</h1>
-<p>Calendários confirmados em fonte oficial até {html.escape(m["gerado_em"])} —
+<p>Calendários confirmados em fonte oficial até {html.escape(m["gerado_em"])},
 {a["ufs_confirmadas"]} UFs na vitrine, {a["ufs_a_verificar"]} aguardando
 publicação oficial (fora da análise, sem estimativa).</p></header>
 <main>
@@ -109,7 +109,7 @@ R$ 80.000 (onde a alíquota de passeio é um valor único confirmado).</p>
 <th>Ato oficial</th></tr></thead><tbody>{linhas_est}</tbody></table>
 <div class="aviso"><h3>Leitura honesta</h3>
 <p>Desconto grande com parcelamento curto (ES, MS, BA) torna parcelar
-caríssimo em taxa anualizada — mas a decisão real compara esse custo com
+caríssimo em taxa anualizada, mas a decisão real compara esse custo com
 o custo do seu dinheiro: quem pagaria no rotativo do cartão deve
 parcelar com o estado mesmo assim. Programas por comportamento
 (Bom Motorista/Cidadão no RS, Nota Fiscal Goiana em GO) ficam fora da
