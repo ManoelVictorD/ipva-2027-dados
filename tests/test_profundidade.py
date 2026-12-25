@@ -413,7 +413,7 @@ def test_ler_csv_numero_negativo_e_texto_comum_ok(tmp_path, valor):
 
 
 def test_brl_e_pct_formatacao():
-    assert report._brl(None) == "—"
+    assert report._brl(None) == "-"
     assert report._brl(0) == "R$ 0,00"
     assert report._brl(1234567.89) == "R$ 1.234.567,89"
     assert report._pct(15) == "15,00%"

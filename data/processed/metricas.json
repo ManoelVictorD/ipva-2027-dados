@@ -2182,10 +2182,10 @@
   ],
   "gerado_em": "2026-12-13",
   "hashes_raw_sha256": {
-    "a_verificar.csv": "b5bb34a4d9b2b3d8b77a3c96efbd7bd65cc548d3fd186cf05d014b8cd6fce16c",
+    "a_verificar.csv": "2b5bab2791255df707b182e57e1139d70009615fd03d8216e561b83ee7d56da0",
     "calendario.csv": "36b1a4246f85f8627a1359ab8f612beca74125894ffdf87491d68b264935279a",
-    "estados_confirmados.csv": "4558b2437661a3f649bb651110f199470889a6107e4d27f4e9467decaeab1cfb",
-    "fontes.csv": "7c7fb8838c4b05a30a8b58ab7eda52f070823f41c2c1ee971722f961bb33fa92",
+    "estados_confirmados.csv": "c14ae924b2f7f2b23eda7f9e1150640d6b3912ecb5405627e37c6391a766fb29",
+    "fontes.csv": "a45fdd3c605211b25ef258e89e74dd815f1e4e9b1da47e475c72624406495be1",
     "simulacao_cenarios.csv": "7f5ad776d36968fa4a2d573d4f503de0cc85b15fb8b67413e8fa40eaea5ce234"
   },
   "imposto_referencia_simulacao": 1000.0,
