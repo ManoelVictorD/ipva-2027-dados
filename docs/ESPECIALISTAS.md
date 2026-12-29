@@ -131,3 +131,28 @@ docs/BUILD-CONFIG.md ligado aos workflows do pipeline (ESP-12),
 encarregado no PRIVACY.md pelo único canal já existente (ESP-13) e
 lista de verificação de cota única, parcelas e custo efetivo em teste
 novo (ESP-14).
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+Vereditos desta passada:
+
+- ESP-15, N/A: painel, fontes, metodologia e relatório foram
+  varridos atrás de img, picture e fundo raster sem achar imagem de
+  conteúdo; gráfico e tabela nascem dos dados. A captura da interface
+  vive no README, então srcset e sizes não têm superfície na página.
+- ESP-16, PASSA: cada página já anuncia título próprio, separando
+  painel, fontes, metodologia e relatório na aba do navegador.
+- ESP-17, PASSA: as cinco capturas vazias da QA visual, a do teste de
+  caos e a do arquivo ilegível no check-links passaram a declarar no
+  lugar por que seguir é correto, sem engolir falha em silêncio.
+- ESP-18, PASSA: .env.example novo com CHROME_PATH, ESP14_ROOT,
+  QA_SHOTS_DIR e CI, nenhum valor real; .gitignore protegendo .env e
+  variantes, exceção apenas para o exemplo.
+- ESP-19, PASSA conferido: job de dependency review restrito a
+  pull_request no ci.yml, fail-on-severity high e action por SHA
+  completo.
+- ESP-20, PASSA: critério de chamado próprio gravado no docs/SLO.md,
+  preso a alíquota e calendário estadual errados no ar.
+- ESP-21, N/A: nenhum treino nem inferência; o painel trata dado
+  oficial com validação determinística, e a menção a LLM no validador
+  é regra de recusa, não modelo servido.

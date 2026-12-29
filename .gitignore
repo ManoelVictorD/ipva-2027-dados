@@ -23,3 +23,8 @@ mutants/
 .mypy_cache/
 .ruff_cache/
 .hypothesis/
+
+# Ambiente local nunca versionado; so o exemplo sem valor real.
+.env
+.env.*
+!.env.example
