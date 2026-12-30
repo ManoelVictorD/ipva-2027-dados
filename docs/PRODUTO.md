@@ -134,3 +134,24 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 28/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta de escolha (passada de 30/12/2026)
+
+Decisão que a análise precisa sustentar: montar a assinatura de dados do IPVA que despachante, frotista pequeno e contador escolheriam para acompanhar vencimento de vários veículos sem tabela copiada. Registro sem número inventado: atributo e nível abaixo são do produto real já descrito neste documento, hipótese aparece como hipótese e nenhum respondente, escolha, demanda ou preço é afirmado como fato. Fonte: Stanford Graduate School of Business, Conjoint Analysis in Marketing Research: A Review of New Developments, Working Paper 1070.
+
+Atributos poucos e independentes, com níveis realistas e concretos:
+- cobertura de estados: só as UFs confirmadas em ato oficial; confirmadas mais lista a verificar sinalizada; todas as UFs com estado de confirmação por UF.
+- aviso de mudança: sem aviso; aviso quando ato oficial novo sair ou for retificado; aviso mais republicação da conta com a diferença mostrada.
+- entrega dos dados: consulta na página; arquivo baixável reproduzível com um comando; arquivo mais comparação entre estados com custo efetivo anualizado.
+- preço: três níveis em reais por ano por UF acompanhada, fixados antes da coleta a partir da faixa de percepção quando ela existir, sem valor afirmado nesta seção.
+
+Combinações impossíveis ou proibidas declaradas antes da coleta: perfil com UF sem ato oficial apresentada como confirmada é proibido, assim como aviso de mudança sem fonte e data do ato novo; nenhum nível promete data estimada. Perfil combinado fora dessas proibições é montado só com os níveis acima, sem nível novo criado na hora da tarefa.
+
+Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completos de assinatura ou nenhum deles, imaginando acompanhar a própria frota ou carteira no vencimento de janeiro. A opção de nenhum fica sempre visível, porque recusar todos os perfis é resposta real e não erro de coleta. A ordem dos perfis e das tarefas varia entre respondentes para a posição não virar atributo escondido.
+
+- Hipótese declarada antes da coleta: quem confere vários veículos troca cobertura ampla por fonte oficial datada e aviso de retificação, e aceita pagar por UF só quando o aviso vem junto da republicação da conta.
+- Perfil e tamanho da amostra: despachante, frotista pequeno e contador que confere vencimento de vários veículos; amostra alvo declarada como estimativa de coleta: 30 respondentes desse perfil, sem coleta até 30/12/2026.
+- Leitura só após a coleta: utilidades parciais estimadas por nível e importância relativa de cada atributo lida pela amplitude entre seus níveis, com a contagem de escolhas de nenhum relatada junto, sem transformar preferência declarada em demanda provada.
+- Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
+- Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
+- Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
