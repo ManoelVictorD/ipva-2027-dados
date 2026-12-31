@@ -155,3 +155,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: a janela de entrega declarada desta base fecha na abertura dos vencimentos de janeiro de 2027 das UFs já confirmadas em ato oficial, marco que o próprio calendário impõe e que não se move porque a tabela atrasou. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- UF confirmada só entra na vitrine com ato oficial citado e data de conferência ao lado do vencimento, porque sem proveniência a base vira mais uma tabela copiada e perde o sentido.
+- UF sem ato localizado fica fora da vitrine, sinalizada como a verificar, nunca com data projetada, porque publicar estimativa como calendário induz pagamento errado e torna a entrega insegura.
+- custo efetivo anualizado do parcelamento calculado e conferido por UF publicada, porque comparar desconto percentual sozinho esconde a taxa implícita de parcelar.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- calendário por final de placa nas UFs confirmadas, porque ajuda quem confere vários veículos, mas a vitrine por UF já sustenta a decisão de janeiro.
+- arquivo baixável reproduzível com um comando, porque facilita despachante e contador, sem bloquear quem consulta na página.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- comparação de custo efetivo entre estados lado a lado, porque útil para frota que roda em mais de uma UF, entra só se sobrar fôlego.
+- aviso de retificação de ato já publicado, porque valioso quando o estado corrige o calendário, dispensável se nenhum ato mudar.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- raspagem automática dos sites das secretarias estaduais: exclusão registrada: sem fonte estável por UF, prometeria frescor que não confirma.
+- tabela com as 27 UFs projetando o padrão do ano anterior: exclusão registrada: projeção não pode vestir roupa de calendário oficial.
+
+Se a janela apertar, corta-se comparação entre estados e aviso antes de tocar em proveniência: escopo cede, o vencimento de janeiro não. Reclassificar qualquer item pede registro nesta seção com motivo e data, nunca acerto informal em conversa.
