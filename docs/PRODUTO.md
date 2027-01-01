@@ -178,3 +178,21 @@ Won't Have this time, fora desta entrega com exclusão registrada para não volt
 - tabela com as 27 UFs projetando o padrão do ano anterior: exclusão registrada: projeção não pode vestir roupa de calendário oficial.
 
 Se a janela apertar, corta-se comparação entre estados e aviso antes de tocar em proveniência: escopo cede, o vencimento de janeiro não. Reclassificar qualquer item pede registro nesta seção com motivo e data, nunca acerto informal em conversa.
+
+## ESP-01 Produto: pontuação RICE e OKR (passada de 01/01/2027)
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| calendário por final de placa nas UFs confirmadas | 900 | 2 | 80% | 2 | 720 | quem confere frota pequena ganha a data exata sem abrir ato por ato |
+| arquivo baixável reproduzível com um comando | 500 | 1 | 90% | 1 | 450 | contador e despachante levam a base para a própria planilha |
+| aviso de retificação de ato já publicado | 350 | 3 | 60% | 3 | 210 | retificação silenciosa é o erro mais caro para quem já se programou |
+| comparação de custo efetivo entre estados lado a lado | 300 | 1 | 70% | 2 | 105 | interessa a quem roda em mais de uma UF, público menor nesta base |
+| histórico de conferência por UF com atos anteriores | 200 | 0,5 | 80% | 2 | 40 | auditoria do passado ajuda, mas não muda o pagamento de janeiro |
+
+Ordenação resultante: 1º calendário por final de placa nas UFs confirmadas (720); 2º arquivo baixável reproduzível com um comando (450); 3º aviso de retificação de ato já publicado (210); 4º comparação de custo efetivo entre estados lado a lado (105); 5º histórico de conferência por UF com atos anteriores (40). Limiar de corte deste ciclo: RICE de pelo menos 158; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+OKR do ciclo. Objetivo: Ser a base de IPVA 2027 que ninguém precisa conferir duas vezes: cada vencimento publicado rastreável até o ato oficial que o sustenta.
+Resultados-chave: (1) linha de base hoje, sem contagem publicada de cobertura por UF; meta, contagem publicada e 100% das UFs na vitrine com ato oficial citado e data de conferência ao lado do vencimento. (2) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as duas primeiras da ordenação entregues com testes e CI verde no HEAD publicado. (3) linha de base hoje, nenhuma retificação tratada em registro próprio; meta, toda retificação de ato localizado registrada na base na mesma passada em que for conhecida, com a UF retirada ou corrigida na vitrine.
+Objetivo sem número de usuário porque nenhuma telemetria é coletada hoje: o que se mede é a base, a proveniência e a entrega, que são verificáveis no repositório.
